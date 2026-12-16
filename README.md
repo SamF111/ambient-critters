@@ -3,13 +3,17 @@
 
 # Ambient Critters
 
+![Foundry Version](https://img.shields.io/badge/Foundry-v13%20%7C%20v14-informational)
+![Latest Release](https://img.shields.io/github/v/release/SamF111/ambient-critters?label=release)
+![Latest Downloads](https://img.shields.io/github/downloads/SamF111/ambient-critters/latest/ambient-critters.zip?label=latest%20downloads)
+
+> **100% human art**
+
 Bring your Foundry scenes to life with ambient wildlife. Ambient Critters is a **free Foundry Virtual Tabletop module** that adds ants, cockroaches, butterflies, moths, flies, fireflies, fish, birds, spiders, and bats to your maps.
 
 Butterflies flutter away from passing tokens, moths gather around lights, and fireflies glow in the dark. Birds forage, spiders hunt, and fish swim in loose schools. Critters add atmosphere without cluttering your scene with extra tokens.
 
 Choose a premade setup or build your own mix. Adjust the size and density of each population, decide whether it respects walls, and use Regions to place wildlife where it belongs.
-
-**All bundled critter artwork is human-made.**
 
 ## Gallery
 
@@ -17,7 +21,7 @@ Bridge Market, Flower Field, and Haunted Orphanage are original maps made in Dun
 
 ### Bridge Market
 
-Robins take flight as the scout approaches. Butterflies and flies move through the market while red fish swim around the bridge piers.
+Robins take flight as a token approaches. Butterflies and flies move through the market while red fish swim around the bridge piers.
 
 [![Robins, insects, and red fish at Bridge Market in Foundry VTT](assets/readme/bridge-market-preview.png)](assets/readme/bridge-market.mp4)
 
@@ -25,7 +29,7 @@ Robins take flight as the scout approaches. Butterflies and flies move through t
 
 ### Flower Field
 
-Fireflies flash over a dark meadow as the scout carries a torch along the path.
+Fireflies flash over a dark meadow as torchlight moves along the path.
 
 [![Fireflies flashing around a torch-lit path in Flower Field](assets/readme/flower-field-preview.png)](assets/readme/flower-field.mp4)
 
@@ -33,9 +37,9 @@ Fireflies flash over a dark meadow as the scout carries a torch along the path.
 
 ### Haunted Orphanage
 
-Cockroaches scatter as the scout crosses a torch-lit dormitory.
+Cockroaches scatter as a token crosses the torch-lit dormitory.
 
-[![Cockroaches scatter from the scout in Haunted Orphanage](assets/readme/haunted-orphanage-preview.png)](assets/readme/haunted-orphanage.mp4)
+[![Cockroaches scatter as a token passes through Haunted Orphanage](assets/readme/haunted-orphanage-preview.png)](assets/readme/haunted-orphanage.mp4)
 
 [Watch Haunted Orphanage](assets/readme/haunted-orphanage.mp4)
 
@@ -89,6 +93,16 @@ In the Region's configuration, open **Ambient Critters** and add a tag under **R
 | **Occluded** | Hides critters as they pass through the tagged area, such as beneath a bridge. |
 
 Once you save a cockroach population on the scene, its Regions offer **Cockroach harbourage** under **Ambient Critters → Region Behaviour**. Use it to mark a shelter and source area. For combinations of Region roles and wildcard tags, see [advanced configuration](docs/advanced-configuration.md#region-roles).
+
+## Roadmap
+
+### 1.x — More critters
+
+I plan to add more critters using original human-made sprites and freely available artwork licensed for redistribution. I’d love to hear your requests, whether you have sprites to share or just an idea. If you have sprites in mind, a link to the artwork and its licence is helpful.
+
+### 2.x — On-demand spawning
+
+I want to let GMs choose which critters appear, where they spawn, and what triggers them. Opening a door could send a flock of bats flying out from behind it. I’d like the same setup to support manual triggering and let the GM choose whether it fires once or on repeated openings.
 
 ## Wildlife interactions
 
