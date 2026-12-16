@@ -1,0 +1,115 @@
+name: Publish to Foundry
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published GitHub release tag, such as v0.1.0
+        required: true
+        type: string
+      mode:
+        description: Validate GitHub assets, dry-run the Foundry API, or publish to Foundry
+        required: true
+        type: choice
+        default: validate
+        options:
+          - validate
+          - dry-run
+          - publish
+
+permissions:
+  contents: read
+
+concurrency:
+  group: foundry-release-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.repository == 'SamF111/ambient-critters' &&
+      ((github.event_name == 'release' && !github.event.release.prerelease) ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the public manifest and ZIP
+        id: release
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import shutil
+          import tempfile
+          from urllib.request import Request, urlopen
+          from zipfile import ZipFile
+
+          tag = os.environ['RELEASE_TAG']
+          if not re.fullmatch(r'v[0-9]+\.[0-9]+\.[0-9]+', tag):
+              raise SystemExit('Use a stable release tag in the form vMAJOR.MINOR.PATCH.')
+
+          repo = os.environ['GITHUB_REPOSITORY']
+          download_base = f'https://github.com/{repo}/releases/download/{tag}'
+          manifest_url = f'{download_base}/module.json'
+          zip_url = f'{download_base}/ambient-critters.zip'
+          notes_url = f'https://github.com/{repo}/releases/tag/{tag}'
+
+          def open_public(url):
+              return urlopen(Request(url, headers={'User-Agent': 'Ambient-Critters-Release-Check'}), timeout=30)
+
+          with open_public(f'https://api.github.com/repos/{repo}/releases/tags/{tag}') as response:
+              release = json.load(response)
+          if release['draft'] or release['prerelease']:
+              raise SystemExit('Foundry publishing requires a published stable GitHub release.')
+          assets = {item['name']: item for item in release['assets'] if item['state'] == 'uploaded'}
+          if not {'module.json', 'ambient-critters.zip'} <= assets.keys():
+              raise SystemExit('The GitHub release needs module.json and ambient-critters.zip.')
+
+          with open_public(manifest_url) as response:
+              manifest_bytes = response.read()
+          manifest = json.loads(manifest_bytes)
+          if (manifest.get('id'), manifest.get('version'), manifest.get('download')) != ('ambient-critters', tag[1:], zip_url):
+              raise SystemExit('Manifest ID, version, or download URL does not match the selected release.')
+
+          with tempfile.TemporaryFile() as archive, open_public(zip_url) as response:
+              shutil.copyfileobj(response, archive)
+              archive.seek(0)
+              with ZipFile(archive) as zipped:
+                  if zipped.testzip() is not None or zipped.read('ambient-critters/module.json') != manifest_bytes:
+                      raise SystemExit('The ZIP is damaged or its embedded manifest differs from module.json.')
+              archive.seek(0)
+              digest = hashlib.file_digest(archive, 'sha256').hexdigest()
+              if assets['ambient-critters.zip'].get('digest') not in (None, f'sha256:{digest}'):
+                  raise SystemExit('The ZIP digest does not match GitHub’s release asset.')
+
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              output.write(f'manifest-url={manifest_url}\nnotes-url={notes_url}\n')
+          print(f'Validated {tag}: public module.json and ambient-critters.zip match.')
+          PY
+
+      - name: Check the Foundry release token
+        if: github.event_name == 'release' || inputs.mode != 'validate'
+        env:
+          FOUNDRY_PACKAGE_TOKEN: ${{ secrets.FOUNDRY_PACKAGE_TOKEN }}
+        shell: bash
+        run: |
+          if [[ -z "$FOUNDRY_PACKAGE_TOKEN" ]]; then
+            echo '::error::Add the Ambient Critters Package Release Token as the FOUNDRY_PACKAGE_TOKEN Actions secret in the public release repository.'
+            exit 1
+          fi
+
+      - name: Register release with Foundry
+        if: github.event_name == 'release' || inputs.mode != 'validate'
+        uses: cs96and/FoundryVTT-release-package@e27cef796b4dd34493c1bc29e00fc772b89715d6 # v1.0.3
+        with:
+          package-token: ${{ secrets.FOUNDRY_PACKAGE_TOKEN }}
+          manifest-url: ${{ steps.release.outputs.manifest-url }}
+          notes-url: ${{ steps.release.outputs.notes-url }}
+          dry-run: ${{ inputs.mode == 'dry-run' }}
