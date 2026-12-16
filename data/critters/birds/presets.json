@@ -1,0 +1,62 @@
+[
+  {
+    "id": "bird-bluejay",
+    "label": "Blue Jay",
+    "variant": "bluejay",
+    "renderVariant": {
+      "id": "bluejay",
+      "kind": "species",
+      "label": "Blue Jay",
+      "texture": "modules/ambient-critters/assets/critters/bird_bluejay.webp"
+    },
+    "texture": "modules/ambient-critters/assets/critters/bird_bluejay.webp"
+  },
+  {
+    "id": "bird-brown",
+    "label": "Brown",
+    "variant": "brown",
+    "renderVariant": {
+      "id": "brown",
+      "kind": "species",
+      "label": "Brown",
+      "texture": "modules/ambient-critters/assets/critters/bird_brown.webp"
+    },
+    "texture": "modules/ambient-critters/assets/critters/bird_brown.webp"
+  },
+  {
+    "id": "bird-robin",
+    "label": "Robin",
+    "variant": "robin",
+    "renderVariant": {
+      "id": "robin",
+      "kind": "species",
+      "label": "Robin",
+      "texture": "modules/ambient-critters/assets/critters/bird_robin.webp"
+    },
+    "texture": "modules/ambient-critters/assets/critters/bird_robin.webp"
+  },
+  {
+    "id": "bird-sparrow",
+    "label": "Sparrow",
+    "variant": "sparrow",
+    "renderVariant": {
+      "id": "sparrow",
+      "kind": "species",
+      "label": "Sparrow",
+      "texture": "modules/ambient-critters/assets/critters/bird_sparrow.webp"
+    },
+    "texture": "modules/ambient-critters/assets/critters/bird_sparrow.webp"
+  },
+  {
+    "id": "bird-whitecrest",
+    "label": "White Crest",
+    "variant": "whitecrest",
+    "renderVariant": {
+      "id": "whitecrest",
+      "kind": "species",
+      "label": "White Crest",
+      "texture": "modules/ambient-critters/assets/critters/bird_whitecrest.webp"
+    },
+    "texture": "modules/ambient-critters/assets/critters/bird_whitecrest.webp"
+  }
+]

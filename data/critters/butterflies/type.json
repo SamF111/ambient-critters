@@ -1,0 +1,143 @@
+{
+  "typeLabel": "Butterflies",
+  "singularTypeLabel": "butterfly",
+  "pluralTypeLabel": "butterflies",
+  "classification": {
+    "categoryId": "insects-flying",
+    "categoryLabel": "Insects [Flying]",
+    "grouped": true,
+    "categoryOrder": 20,
+    "typeOrder": 10
+  },
+  "webCaptureEligible": true,
+  "columns": 15,
+  "rows": 1,
+  "frameCount": 15,
+  "animation": {
+    "defaultFrameSetId": "walk",
+    "frameSets": {
+      "walk": {
+        "fps": 60,
+        "loop": true
+      }
+    }
+  },
+  "defaultRendering": {
+    "layerMode": "above-tokens",
+    "depthBand": "flying",
+    "zIndex": 20,
+    "depthOffset": 0
+  },
+  "scaleSpeed": {
+    "exponent": 0.25,
+    "minimumMultiplier": 0.65,
+    "maximumMultiplier": 1.4
+  },
+  "populationDensityReferenceAreaPx": 12000000,
+  "populationDensityByIntensity": {
+    "sparse": 6,
+    "light": 10,
+    "moderate": 20,
+    "heavy": 40,
+    "swarming": 80,
+    "infested": 300
+  },
+  "maximumStablePopulation": 300,
+  "warmupEnabled": true,
+  "warmupDurationSeconds": 20,
+  "warmupStepMs": 500,
+  "warmupMaximumSteps": 60,
+  "activityByHour": [
+    [
+      0,
+      0
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      8,
+      0.35
+    ],
+    [
+      11,
+      1
+    ],
+    [
+      17,
+      1
+    ],
+    [
+      19,
+      0.15
+    ],
+    [
+      20,
+      0
+    ]
+  ],
+  "inactiveFadeOutDurationMs": 2000,
+  "motivation": {
+    "profileId": "disabled"
+  },
+  "scaleRange": [
+    0.22,
+    0.38
+  ],
+  "opacityRange": [
+    0.85,
+    1
+  ],
+  "spriteRotationOffsetDegrees": 90,
+  "death": {
+    "frameMode": "current"
+  },
+  "squashing": {
+    "threshold": 1,
+    "damagePerInteraction": 0
+  },
+  "squishable": false,
+  "baseSpeedPxPerSecond": 42,
+  "speedRange": [
+    28,
+    52
+  ],
+  "turnRateRadiansPerSecond": 1.2,
+  "pauseChancePerSecond": 0.025,
+  "pauseRangeMs": [
+    180,
+    650
+  ],
+  "boundaryMode": "clamp",
+  "wallAvoidanceRadiusPx": 160,
+  "wallAvoidanceStrength": 100,
+  "steeringDurationRangeMs": [
+    300,
+    1400
+  ],
+  "steeringStrengthRange": [
+    0.35,
+    1.15
+  ],
+  "hoverChancePerSecond": 0.045,
+  "hoverDurationRangeMs": [
+    700,
+    2200
+  ],
+  "hoverSpeedMultiplier": 0.16,
+  "flutterFrequencyHzRange": [
+    0.7,
+    1.7
+  ],
+  "flutterRotationRadiansRange": [
+    0.01,
+    0.05
+  ],
+  "fleeRadiusPx": 240,
+  "fleeDurationMs": 1500,
+  "fleeSpeedMultiplier": 1.2,
+  "fleeTurnRateMultiplier": 1.2,
+  "fleeMinimumTokenMovementPx": 4,
+  "fleeMinimumTokenSpeedPxPerSecond": 8
+}

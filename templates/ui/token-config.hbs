@@ -1,0 +1,118 @@
+{{!-- templates/ui/token-config.hbs --}}
+
+<fieldset data-ambient-critters-token-config>
+  <legend>Ambient Critters</legend>
+
+  {{#if isPlacedToken}}
+    <div class="form-group">
+      <label for="{{controlIdPrefix}}-inherit-prototype">
+        Use Prototype Token Settings
+      </label>
+
+      <div class="form-fields">
+        <input
+          id="{{controlIdPrefix}}-inherit-prototype"
+          type="checkbox"
+          data-ambient-critters-inherit-prototype
+          {{checked configuration.inheritsPrototype}}
+          {{#unless editable}}disabled{{/unless}}
+        />
+      </div>
+
+      <p class="hint">
+        Inherit Ambient Critters token settings from this token's Actor Prototype Token.
+      </p>
+    </div>
+  {{/if}}
+
+  <div class="form-group">
+    <label for="{{controlIdPrefix}}-squashing-disabled">
+      Disable Critter Squashing
+    </label>
+
+    <div class="form-fields">
+      <input
+        id="{{controlIdPrefix}}-squashing-disabled"
+        type="checkbox"
+        name="{{fieldNames.disabled}}"
+        {{checked configuration.disabled}}
+        {{#unless editable}}disabled{{/unless}}
+        {{#if configuration.inheritsPrototype}}disabled{{/if}}
+      />
+    </div>
+
+    {{#if isPrototype}}
+      <p class="hint">
+        Tokens created from this Actor's Prototype Token will not squash ambient critters. Individual placed tokens may override this setting.
+      </p>
+    {{else}}
+      <p class="hint">
+        Prevent this placed token from squashing ambient critters. Disable inheritance above to create a placed-token override.
+      </p>
+    {{/if}}
+  </div>
+
+  <div class="form-group">
+    <label for="{{controlIdPrefix}}-threat-exempt">
+      Does Not Scare Critters
+    </label>
+
+    <div class="form-fields">
+      <input
+        id="{{controlIdPrefix}}-threat-exempt"
+        type="checkbox"
+        name="{{fieldNames.threatExempt}}"
+        {{checked configuration.threatExempt}}
+        {{#unless editable}}disabled{{/unless}}
+        {{#if configuration.inheritsPrototype}}disabled{{/if}}
+      />
+    </div>
+
+    {{#if isPrototype}}
+      <p class="hint">
+        Tokens created from this Actor's Prototype Token will not trigger critter flee, avoidance, or landing-threat reactions. Individual placed tokens may override this setting.
+      </p>
+    {{else}}
+      <p class="hint">
+        Prevent this placed token from triggering critter flee, avoidance, or landing-threat reactions. Disable inheritance above to create a placed-token override.
+      </p>
+    {{/if}}
+  </div>
+
+  <div class="form-group">
+    <label for="{{controlIdPrefix}}-actor-fly-attraction-mode">
+      Actor Fly Attraction
+    </label>
+
+    <div class="form-fields">
+      <select
+        id="{{controlIdPrefix}}-actor-fly-attraction-mode"
+        data-ambient-critters-actor-fly-attraction-mode
+        {{#unless editable}}disabled{{/unless}}
+        {{#unless actorFlyAttraction.available}}disabled{{/unless}}
+      >
+        {{#each actorFlyAttraction.modeOptions}}
+          <option
+            value="{{value}}"
+            {{#if selected}}selected{{/if}}
+          >
+            {{label}}
+          </option>
+        {{/each}}
+      </select>
+    </div>
+
+    {{#if actorFlyAttraction.available}}
+      <p class="hint">
+        This setting is stored on the Actor and applies to all of its tokens.
+        Automatic attracts flies at 0 HP in supported systems; Never suppresses
+        attraction; Always attracts flies regardless of HP. Changes are saved
+        immediately.
+      </p>
+    {{else}}
+      <p class="hint">
+        Fly attraction is unavailable because this token has no resolvable Actor.
+      </p>
+    {{/if}}
+  </div>
+</fieldset>

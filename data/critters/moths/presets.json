@@ -1,0 +1,8 @@
+[
+  {
+    "id": "moth-brown",
+    "label": "Brown Moths",
+    "variant": "brown",
+    "texture": "modules/ambient-critters/assets/critters/moth-brown.webp"
+  }
+]

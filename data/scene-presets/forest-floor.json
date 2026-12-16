@@ -1,0 +1,47 @@
+{
+  "id": "forest-floor",
+  "label": "Forest Floor",
+  "description": "A modest forest mix of ants, butterflies, moths, small birds, sparse flies, and spiders, with natural food sources. Respects walls and time-of-day activity when available.",
+  "configuration": {
+    "ignoreTimeSensitivity": false,
+    "naturalFoodSourceMode": "active",
+    "populations": [
+      {
+        "presetId": "ant-black",
+        "intensity": "moderate",
+        "scale": 1,
+        "wallPolicy": "respect"
+      },
+      {
+        "presetId": "butterfly-blue",
+        "intensity": "light",
+        "scale": 1,
+        "wallPolicy": "respect"
+      },
+      {
+        "presetId": "moth-brown",
+        "intensity": "light",
+        "scale": 1,
+        "wallPolicy": "respect"
+      },
+      {
+        "presetId": "bird-sparrow",
+        "intensity": "sparse",
+        "scale": 1,
+        "wallPolicy": "respect"
+      },
+      {
+        "presetId": "fly-black",
+        "intensity": "sparse",
+        "scale": 1,
+        "wallPolicy": "respect"
+      },
+      {
+        "presetId": "spider-black",
+        "intensity": "sparse",
+        "scale": 1,
+        "wallPolicy": "respect"
+      }
+    ]
+  }
+}

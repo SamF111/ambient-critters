@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cockroach-brown",
+    "label": "Brown Cockroaches",
+    "variant": "brown",
+    "texture": "modules/ambient-critters/assets/critters/cockroach.webp"
+  }
+]

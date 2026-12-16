@@ -1,0 +1,8 @@
+[
+  {
+    "id": "fly-black",
+    "label": "Black Flies",
+    "variant": "black",
+    "texture": "modules/ambient-critters/assets/critters/fly-black.webp"
+  }
+]

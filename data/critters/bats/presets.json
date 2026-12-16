@@ -1,0 +1,8 @@
+[
+  {
+    "id": "bat-black",
+    "label": "Black Bats",
+    "variant": "black",
+    "texture": "modules/ambient-critters/assets/critters/bat-black.webp"
+  }
+]

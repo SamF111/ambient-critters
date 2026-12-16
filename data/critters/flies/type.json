@@ -1,0 +1,183 @@
+{
+  "typeLabel": "Flies",
+  "singularTypeLabel": "fly",
+  "pluralTypeLabel": "flies",
+  "classification": {
+    "categoryId": "insects-flying",
+    "categoryLabel": "Insects [Flying]",
+    "grouped": true,
+    "categoryOrder": 20,
+    "typeOrder": 30
+  },
+  "webCaptureEligible": true,
+  "columns": 3,
+  "rows": 1,
+  "frameCount": 3,
+  "animation": {
+    "defaultFrameSetId": "flight",
+    "frameSets": {
+      "flight": {
+        "frames": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "fps": 36,
+        "loop": true,
+        "omitTransparentBorders": true
+      }
+    }
+  },
+  "defaultRendering": {
+    "layerMode": "above-tokens",
+    "depthBand": "flying",
+    "zIndex": 22,
+    "depthOffset": 0
+  },
+  "scaleSpeed": {
+    "exponent": 0.2,
+    "minimumMultiplier": 0.72,
+    "maximumMultiplier": 1.35
+  },
+  "populationDensityReferenceAreaPx": 12000000,
+  "populationDensityByIntensity": {
+    "sparse": 5,
+    "light": 10,
+    "moderate": 25,
+    "heavy": 50,
+    "swarming": 100,
+    "infested": 200
+  },
+  "maximumStablePopulation": 400,
+  "warmupEnabled": true,
+  "warmupDurationSeconds": 12,
+  "warmupStepMs": 300,
+  "warmupMaximumSteps": 60,
+  "activityByHour": [
+    [
+      0,
+      0.35
+    ],
+    [
+      6,
+      0.65
+    ],
+    [
+      9,
+      1
+    ],
+    [
+      18,
+      0.8
+    ],
+    [
+      22,
+      0.45
+    ]
+  ],
+  "inactiveFadeOutDurationMs": 1200,
+  "motivation": {
+    "profileId": "disabled"
+  },
+  "scaleRange": [
+    0.21,
+    0.34
+  ],
+  "opacityRange": [
+    0.88,
+    1
+  ],
+  "spriteRotationOffsetDegrees": 90,
+  "death": {
+    "frameMode": "current"
+  },
+  "squashing": {
+    "threshold": 1,
+    "damagePerInteraction": 0
+  },
+  "squishable": false,
+  "baseSpeedPxPerSecond": 72,
+  "speedRange": [
+    55,
+    110
+  ],
+  "turnRateRadiansPerSecond": 4.8,
+  "pauseChancePerSecond": 0.001,
+  "pauseRangeMs": [
+    20,
+    70
+  ],
+  "boundaryMode": "clamp",
+  "wallAvoidanceRadiusPx": 100,
+  "wallAvoidanceStrength": 1.8,
+  "steeringDurationRangeMs": [
+    70,
+    260
+  ],
+  "steeringStrengthRange": [
+    1.1,
+    2.6
+  ],
+  "hoverChancePerSecond": 0.025,
+  "hoverDurationRangeMs": [
+    70,
+    220
+  ],
+  "hoverSpeedMultiplier": 0.16,
+  "flutterFrequencyHzRange": [
+    4.5,
+    9
+  ],
+  "flutterRotationRadiansRange": [
+    0.03,
+    0.13
+  ],
+  "fleeRadiusPx": 180,
+  "fleeDurationMs": 700,
+  "fleeSpeedMultiplier": 1.5,
+  "fleeTurnRateMultiplier": 1.5,
+  "fleeMinimumTokenMovementPx": 4,
+  "fleeMinimumTokenSpeedPxPerSecond": 8,
+  "dartChancePerSecond": 0.45,
+  "dartDurationRangeMs": [
+    100,
+    420
+  ],
+  "dartSpeedMultiplier": 1.8,
+  "dartTurnRateMultiplier": 1.35,
+  "dartRotationOffsetRangeRadians": [
+    -1.45,
+    1.45
+  ],
+  "actorAttractionRadiusPx": 700,
+  "actorOrbitRadiusPx": 34,
+  "actorOrbitReleaseRadiusPx": 900,
+  "actorOrbitSpeedMultiplier": 1.15,
+  "actorOrbitTurnRateMultiplier": 2.2,
+  "actorOrbitRadialCorrectionStrength": 2.4,
+  "actorOrbitJitterChancePerSecond": 9,
+  "actorOrbitDirectionFlipChancePerSecond": 0.75,
+  "actorOrbitJitterDurationRangeMs": [
+    70,
+    260
+  ],
+  "actorOrbitJitterRadiansRange": [
+    -1.25,
+    1.25
+  ],
+  "actorOrbitChaosFrequencyHzRange": [
+    1.8,
+    5.2
+  ],
+  "actorOrbitChaosRotationRadians": 0.9,
+  "actorOrbitEscapeChancePerSecond": 0.02,
+  "actorOrbitEscapeDurationRangeMs": [
+    1500,
+    4000
+  ],
+  "actorTargetSearchDelayRangeMs": [
+    250,
+    750
+  ]
+}

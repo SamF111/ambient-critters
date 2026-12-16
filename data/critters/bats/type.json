@@ -1,0 +1,217 @@
+{
+  "typeLabel": "Bats",
+  "singularTypeLabel": "bat",
+  "pluralTypeLabel": "bats",
+  "classification": {
+    "categoryId": "bats",
+    "categoryLabel": "Bats",
+    "grouped": false,
+    "categoryOrder": 60,
+    "typeOrder": 10
+  },
+  "columns": 4,
+  "rows": 4,
+  "frameCount": 1,
+  "animation": {
+    "defaultFrameSetId": "glide",
+    "frameSets": {
+      "glide": {
+        "frames": [
+          11
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "flap": {
+        "frames": [
+          11,
+          10,
+          9,
+          10,
+          11,
+          10,
+          9,
+          10
+        ],
+        "fps": 12,
+        "loop": false,
+        "onComplete": "glide"
+      },
+      "perch": {
+        "frames": [
+          8
+        ],
+        "fps": 1,
+        "loop": true
+      }
+    }
+  },
+  "defaultRendering": {
+    "layerMode": "above-tokens",
+    "depthBand": "flying",
+    "zIndex": 24,
+    "depthOffset": 0
+  },
+  "scaleSpeed": {
+    "exponent": 0.2,
+    "minimumMultiplier": 0.8,
+    "maximumMultiplier": 1.25
+  },
+  "populationDensityReferenceAreaPx": 12000000,
+  "populationDensityByIntensity": {
+    "sparse": 2,
+    "light": 4,
+    "moderate": 8,
+    "heavy": 14,
+    "swarming": 24,
+    "infested": 40
+  },
+  "maximumStablePopulation": 40,
+  "warmupEnabled": true,
+  "warmupDurationSeconds": 6,
+  "warmupStepMs": 1000,
+  "warmupMaximumSteps": 6,
+  "warmupMaximumUpdates": 240,
+  "initialRevealDelayRangeMs": [
+    0,
+    6500
+  ],
+  "initialRevealFadeDurationMs": 1200,
+  "activityByHour": [
+    [
+      0,
+      1
+    ],
+    [
+      5,
+      0.8
+    ],
+    [
+      6.5,
+      0.2
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      19,
+      0
+    ],
+    [
+      20,
+      0.35
+    ],
+    [
+      21,
+      1
+    ]
+  ],
+  "inactiveBehavior": "roost",
+  "motivation": {
+    "profileId": "predator",
+    "enabled": true,
+    "initialHunger": 0.35,
+    "hungerIncreasePerSecond": 0.002
+  },
+  "scaleRange": [
+    0.675,
+    1.05
+  ],
+  "opacityRange": [
+    0.88,
+    1
+  ],
+  "spriteRotationOffsetDegrees": 90,
+  "death": {
+    "frameMode": "current"
+  },
+  "squashing": {
+    "threshold": 1,
+    "damagePerInteraction": 0
+  },
+  "squishable": false,
+  "baseSpeedPxPerSecond": 210,
+  "speedRange": [
+    170,
+    245
+  ],
+  "turnRateRadiansPerSecond": 3.6,
+  "pauseChancePerSecond": 0,
+  "pauseRangeMs": [
+    0,
+    0
+  ],
+  "boundaryMode": "clamp",
+  "steeringDurationRangeMs": [
+    200,
+    600
+  ],
+  "steeringStrengthRange": [
+    0.6,
+    1.1
+  ],
+  "perchDurationRangeMs": [
+    1800,
+    6500
+  ],
+  "roostRegionTag": "_bat-roost",
+  "roostPreferenceChance": 1,
+  "perchWallOffsetPx": 6,
+  "perchWallEndpointPaddingPx": 24,
+  "glideArrivalRadiusPx": 9,
+  "glideTargetWallChance": 0.78,
+  "glideFlutterFrequencyHzRange": [
+    2.8,
+    4.8
+  ],
+  "glideFlutterAngleRadians": 0.16,
+  "glideFlutterSpeedVariation": 0.08,
+  "glideFlutterFadeDistancePx": 90,
+  "glideBankAngleRadians": 0.12,
+  "glideMomentumTurnRateMultiplier": 0.45,
+  "glideFlapChancePerSecond": 0.45,
+  "glideTurnFlapChancePerSecond": 2.8,
+  "glideTurnFlapThresholdRadians": 0.08,
+  "glideDartFlapChancePerSecond": 4,
+  "glideDartChancePerSecond": 0.55,
+  "glideDartDurationRangeMs": [
+    120,
+    260
+  ],
+  "glideDartSpeedMultiplierRange": [
+    1.35,
+    1.75
+  ],
+  "glideDartHeadingJitterRadiansRange": [
+    -0.22,
+    0.22
+  ],
+  "navigationRouteLookaheadPx": 54,
+  "navigationRouteGridSizePx": 24,
+  "navigationRouteMaximumExpansions": 4096,
+  "navigationRouteMaximumVisibilityPoints": 160,
+  "navigationRouteMaximumWaypoints": 48,
+  "navigationRoutePortalMaximumGapPx": 220,
+  "allowOffscreenGlide": true,
+  "offscreenGlideChance": 0.22,
+  "offscreenGlideDistanceRangePx": [
+    120,
+    420
+  ],
+  "preyTypeIds": [
+    "butterfly",
+    "moth",
+    "cockroach",
+	"fly"
+  ],
+  "preyHuntRadiusPx": 520,
+  "preyForageRadiusPx": 1400,
+  "preyEatRadiusPx": 28,
+  "preyHuntSpeedMultiplier": 1.25,
+  "preyConsumedHiddenDurationMs": 18000,
+  "fedSatiatedDurationMs": 60000,
+  "tokenApproachRadiusPx": 240,
+  "tokenApproachMinimumMovementPx": 4,
+  "tokenApproachMinimumSpeedPxPerSecond": 8
+}

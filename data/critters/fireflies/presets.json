@@ -1,0 +1,8 @@
+[
+  {
+    "id": "firefly",
+    "label": "Fireflies",
+    "variant": "yellow-green",
+    "texture": "modules/ambient-critters/assets/critters/firefly.webp"
+  }
+]

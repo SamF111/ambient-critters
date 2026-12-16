@@ -1,0 +1,250 @@
+[
+  {
+    "id": "fish-black",
+    "label": "Black",
+    "variant": "black",
+    "renderVariant": {
+      "id": "black",
+      "kind": "species",
+      "label": "Black",
+      "texture": "modules/ambient-critters/assets/critters/fish-black.webp"
+    },
+    "texture": "modules/ambient-critters/assets/critters/fish-black.webp",
+    "columns": 4,
+    "rows": 4,
+    "frameCount": 4,
+    "spriteRotationOffsetDegrees": 90,
+    "animation": {
+      "defaultFrameSetId": "swim",
+      "frameSets": {
+        "swim": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 8,
+          "loop": true
+        }
+      }
+    }
+  },
+  {
+    "id": "fish-red",
+    "label": "Red",
+    "variant": "red",
+    "renderVariant": {
+      "id": "red",
+      "kind": "species",
+      "label": "Red",
+      "texture": "modules/ambient-critters/assets/critters/fish-asalinasci.webp"
+    },
+    "texture": "modules/ambient-critters/assets/critters/fish-asalinasci.webp",
+    "columns": 12,
+    "rows": 8,
+    "frameCount": 3,
+    "spriteRotationOffsetDegrees": 270,
+    "animation": {
+      "defaultFrameSetId": "swim",
+      "frameSets": {
+        "swim": {
+          "frames": [
+            54,
+            55,
+            56
+          ],
+          "trimTopPixels": 1,
+          "fps": 8,
+          "loop": true
+        }
+      }
+    }
+  },
+  {
+    "id": "fish-blue",
+    "label": "Blue",
+    "variant": "blue",
+    "renderVariant": {
+      "id": "blue",
+      "kind": "species",
+      "label": "Blue",
+      "texture": "modules/ambient-critters/assets/critters/fish-asalinasci.webp"
+    },
+    "texture": "modules/ambient-critters/assets/critters/fish-asalinasci.webp",
+    "columns": 12,
+    "rows": 8,
+    "frameCount": 3,
+    "spriteRotationOffsetDegrees": 270,
+    "animation": {
+      "defaultFrameSetId": "swim",
+      "frameSets": {
+        "swim": {
+          "frames": [
+            0,
+            1,
+            2
+          ],
+          "trimTopPixels": 1,
+          "fps": 8,
+          "loop": true
+        }
+      }
+    }
+  },
+  {
+    "id": "fish-white",
+    "label": "White",
+    "variant": "white",
+    "renderVariant": {
+      "id": "white",
+      "kind": "species",
+      "label": "White",
+      "texture": "modules/ambient-critters/assets/critters/fish-asalinasci.webp"
+    },
+    "texture": "modules/ambient-critters/assets/critters/fish-asalinasci.webp",
+    "columns": 12,
+    "rows": 8,
+    "frameCount": 3,
+    "spriteRotationOffsetDegrees": 270,
+    "animation": {
+      "defaultFrameSetId": "swim",
+      "frameSets": {
+        "swim": {
+          "frames": [
+            3,
+            4,
+            5
+          ],
+          "trimTopPixels": 1,
+          "fps": 8,
+          "loop": true
+        }
+      }
+    }
+  },
+  {
+    "id": "fish-green",
+    "label": "Green",
+    "variant": "green",
+    "renderVariant": {
+      "id": "green",
+      "kind": "species",
+      "label": "Green",
+      "texture": "modules/ambient-critters/assets/critters/fish-asalinasci.webp"
+    },
+    "texture": "modules/ambient-critters/assets/critters/fish-asalinasci.webp",
+    "columns": 12,
+    "rows": 8,
+    "frameCount": 3,
+    "spriteRotationOffsetDegrees": 270,
+    "animation": {
+      "defaultFrameSetId": "swim",
+      "frameSets": {
+        "swim": {
+          "frames": [
+            6,
+            7,
+            8
+          ],
+          "trimTopPixels": 1,
+          "fps": 8,
+          "loop": true
+        }
+      }
+    }
+  },
+  {
+    "id": "fish-frog",
+    "label": "Frog",
+    "variant": "frog",
+    "renderVariant": {
+      "id": "frog",
+      "kind": "species",
+      "label": "Frog",
+      "texture": "modules/ambient-critters/assets/critters/fish-asalinasci.webp"
+    },
+    "texture": "modules/ambient-critters/assets/critters/fish-asalinasci.webp",
+    "columns": 12,
+    "rows": 8,
+    "frameCount": 3,
+    "spriteRotationOffsetDegrees": 270,
+    "animation": {
+      "defaultFrameSetId": "swim",
+      "frameSets": {
+        "swim": {
+          "frames": [
+            9,
+            10,
+            11
+          ],
+          "trimTopPixels": 1,
+          "fps": 8,
+          "loop": true
+        }
+      }
+    }
+  },
+  {
+    "id": "fish-manta",
+    "label": "Manta",
+    "variant": "manta",
+    "renderVariant": {
+      "id": "manta",
+      "kind": "species",
+      "label": "Manta",
+      "texture": "modules/ambient-critters/assets/critters/fish-asalinasci.webp"
+    },
+    "texture": "modules/ambient-critters/assets/critters/fish-asalinasci.webp",
+    "columns": 12,
+    "rows": 8,
+    "frameCount": 3,
+    "spriteRotationOffsetDegrees": 270,
+    "animation": {
+      "defaultFrameSetId": "swim",
+      "frameSets": {
+        "swim": {
+          "frames": [
+            48,
+            49,
+            50
+          ],
+          "trimTopPixels": 1,
+          "fps": 8,
+          "loop": true
+        }
+      }
+    }
+  },
+  {
+    "id": "fish-eel",
+    "label": "Eel",
+    "variant": "eel",
+    "renderVariant": {
+      "id": "eel",
+      "kind": "species",
+      "label": "Eel",
+      "texture": "modules/ambient-critters/assets/critters/fish-asalinasci.webp"
+    },
+    "texture": "modules/ambient-critters/assets/critters/fish-asalinasci.webp",
+    "columns": 12,
+    "rows": 8,
+    "frameCount": 3,
+    "spriteRotationOffsetDegrees": 270,
+    "animation": {
+      "defaultFrameSetId": "swim",
+      "frameSets": {
+        "swim": {
+          "frames": [
+            51,
+            52,
+            53
+          ],
+          "trimTopPixels": 1,
+          "fps": 24,
+          "loop": true
+        }
+      }
+    }
+  }
+]

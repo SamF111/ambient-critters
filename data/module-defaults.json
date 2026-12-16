@@ -1,0 +1,54 @@
+{
+  "clientPerformance": {
+    "maximumCritters": {
+      "default": 200,
+      "minimum": 10,
+      "maximum": 5000,
+      "step": 10
+    },
+    "maximumGmOverviewCritters": {
+      "default": 48,
+      "minimum": 0,
+      "maximum": 500,
+      "step": 1
+    },
+    "refreshRateFps": {
+      "default": 30,
+      "minimum": 10,
+      "maximum": 60,
+      "step": 5
+    }
+  },
+  "timeSensitivity": {
+    "warmupJumpMinutes": {
+      "default": 60,
+      "minimum": 0,
+      "maximum": 720,
+      "step": 5
+    }
+  },
+  "levelAwareness": {
+    "fallbackActiveElevationBand": [
+      0,
+      9
+    ]
+  },
+  "debug": {
+    "showOverlayButton": false
+  },
+  "squashing": {
+    "enabled": true,
+    "squashedCritterDurationSeconds": {
+      "default": 60,
+      "minimum": 0,
+      "maximum": 600,
+      "step": 5
+    },
+    "pauseCrittersWhenGamePaused": true,
+    "preventSquashingWhenGamePaused": true,
+    "hiddenTokensCanSquashCritters": false,
+    "suppressNpcSquashChatMessages": true,
+    "suppressNpcSquashStatistics": true,
+    "autoAnnounceSquashingMilestones": false
+  }
+}

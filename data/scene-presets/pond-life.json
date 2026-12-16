@@ -1,0 +1,43 @@
+{
+  "id": "pond-life",
+  "label": "Pond Life",
+  "description": "Loose schools of blue and white fish with sparse flies above the water. Requires a Region tagged water; fish stay inside it. Respects walls and activity schedules when available.",
+  "expectedRegionTags": ["water"],
+  "configuration": {
+    "ignoreTimeSensitivity": false,
+    "naturalFoodSourceMode": "off",
+    "populations": [
+      {
+        "presetId": "fish-blue",
+        "intensity": "light",
+        "scale": 1,
+        "wallPolicy": "respect",
+        "confineRegionTags": ["water"],
+        "schoolingIntensity": 0.4,
+        "fishOpacity": 0.8,
+        "fishDarkness": 0,
+        "fishTintColor": "#6aaec7",
+        "fishTintStrength": 0.1
+      },
+      {
+        "presetId": "fish-white",
+        "intensity": "sparse",
+        "scale": 1,
+        "wallPolicy": "respect",
+        "confineRegionTags": ["water"],
+        "schoolingIntensity": 0.4,
+        "fishOpacity": 0.8,
+        "fishDarkness": 0,
+        "fishTintColor": "#6aaec7",
+        "fishTintStrength": 0.1
+      },
+      {
+        "presetId": "fly-black",
+        "intensity": "sparse",
+        "scale": 1,
+        "wallPolicy": "respect",
+        "confineRegionTags": ["water"]
+      }
+    ]
+  }
+}

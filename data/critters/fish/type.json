@@ -1,0 +1,130 @@
+{
+  "typeLabel": "Fish (Small)",
+  "singularTypeLabel": "fish",
+  "pluralTypeLabel": "fish",
+  "classification": {
+    "categoryId": "fish",
+    "categoryLabel": "Fish",
+    "grouped": false,
+    "categoryOrder": 50,
+    "typeOrder": 10
+  },
+  "columns": 1,
+  "rows": 1,
+  "frameCount": 1,
+  "animation": {
+    "defaultFrameSetId": "walk",
+    "frameSets": {
+      "walk": {
+        "fps": 1,
+        "loop": true
+      }
+    }
+  },
+  "defaultRendering": {
+    "layerMode": "under-tokens",
+    "depthBand": "low-object",
+    "zIndex": -20,
+    "depthOffset": -5
+  },
+  "scaleSpeed": {
+    "exponent": 0.2,
+    "minimumMultiplier": 0.75,
+    "maximumMultiplier": 1.25
+  },
+  "populationDensityReferenceAreaPx": 12000000,
+  "populationDensityByIntensity": {
+    "sparse": 12,
+    "light": 24,
+    "moderate": 48,
+    "heavy": 96,
+    "swarming": 180,
+    "infested": 300
+  },
+  "maximumStablePopulation": 300,
+  "warmupEnabled": true,
+  "warmupDurationSeconds": 20,
+  "warmupStepMs": 1000,
+  "warmupMaximumSteps": 5,
+  "motivation": {
+    "profileId": "disabled"
+  },
+  "scaleRange": [
+    0.28,
+    0.42
+  ],
+  "opacityRange": [
+    0.55,
+    0.72
+  ],
+  "spriteRotationOffsetDegrees": 0,
+  "death": {
+    "frameMode": "current"
+  },
+  "squashing": {
+    "threshold": 1,
+    "damagePerInteraction": 0
+  },
+  "squishable": false,
+  "baseSpeedPxPerSecond": 42,
+  "speedRange": [
+    30,
+    58
+  ],
+  "turnRateRadiansPerSecond": 0.75,
+  "pauseChancePerSecond": 0,
+  "pauseRangeMs": [
+    0,
+    0
+  ],
+  "boundaryMode": "clamp",
+  "boundaryAvoidanceRadiusPx": 160,
+  "boundaryAvoidanceStrength": 0.95,
+  "wallAvoidanceRadiusPx": 140,
+  "wallAvoidanceStrength": 1,
+  "steeringDurationRangeMs": [
+    1800,
+    4200
+  ],
+  "steeringStrengthRange": [
+    0.08,
+    0.32
+  ],
+  "hoverChancePerSecond": 0,
+  "hoverDurationRangeMs": [
+    0,
+    0
+  ],
+  "hoverSpeedMultiplier": 1,
+  "flutterFrequencyHzRange": [
+    0.08,
+    0.18
+  ],
+  "flutterRotationRadiansRange": [
+    0.015,
+    0.055
+  ],
+  "fleeRadiusPx": 160,
+  "fleeDurationMs": 1000,
+  "fleeSpeedMultiplier": 1.15,
+  "fleeTurnRateMultiplier": 1.2,
+  "fleeMinimumTokenMovementPx": 4,
+  "fleeMinimumTokenSpeedPxPerSecond": 8,
+  "disturbanceRadiusPx": 220,
+  "disturbanceBallThreshold": 0.75,
+  "disturbanceScatterSpeedMultiplier": 1.45,
+  "disturbanceBallSpeedMultiplier": 1.1,
+  "disturbanceTurnRateMultiplier": 1.45,
+  "disturbanceScatterRandomnessRadians": 0.45,
+  "disturbanceBallCohesionStrength": 0.7,
+  "disturbanceBallThreatAvoidanceStrength": 0.35,
+  "predatorChaseRadiusPx": 420,
+  "predatorChaseSpeedMultiplier": 1.35,
+  "predatorChaseTurnRateMultiplier": 1.25,
+  "schoolingRadiusPx": 260,
+  "schoolingAlignmentStrength": 0.18,
+  "schoolingCohesionStrength": 0.12,
+  "schoolingSeparationRadiusPx": 38,
+  "schoolingSeparationStrength": 0.32,
+  "waterRegionRequired": true
+}

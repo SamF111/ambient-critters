@@ -1,0 +1,165 @@
+{
+  "typeLabel": "Fireflies",
+  "singularTypeLabel": "firefly",
+  "pluralTypeLabel": "fireflies",
+  "classification": {
+    "categoryId": "insects-flying",
+    "categoryLabel": "Insects [Flying]",
+    "grouped": true,
+    "categoryOrder": 20,
+    "typeOrder": 20
+  },
+  "webCaptureEligible": true,
+  "columns": 3,
+  "rows": 1,
+  "frameCount": 3,
+  "animation": {
+    "defaultFrameSetId": "flight",
+    "frameSets": {
+      "flight": {
+        "frames": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "fps": 90,
+        "loop": true,
+        "omitTransparentBorders": true
+      }
+    }
+  },
+  "defaultRendering": {
+    "layerMode": "above-tokens",
+    "depthBand": "flying",
+    "zIndex": 21,
+    "depthOffset": 0
+  },
+  "scaleSpeed": {
+    "exponent": 0.2,
+    "minimumMultiplier": 0.72,
+    "maximumMultiplier": 1.35
+  },
+  "populationDensityReferenceAreaPx": 12000000,
+  "populationDensityByIntensity": {
+    "sparse": 8,
+    "light": 16,
+    "moderate": 32,
+    "heavy": 64,
+    "swarming": 128,
+    "infested": 250
+  },
+  "maximumStablePopulation": 250,
+  "warmupEnabled": true,
+  "warmupDurationSeconds": 20,
+  "warmupStepMs": 500,
+  "warmupMaximumSteps": 60,
+  "activityByHour": [
+    [
+      0,
+      1
+    ],
+    [
+      5,
+      0.4
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      18,
+      0
+    ],
+    [
+      20,
+      0.6
+    ],
+    [
+      22,
+      1
+    ]
+  ],
+  "inactiveFadeOutDurationMs": 1800,
+  "motivation": {
+    "profileId": "disabled"
+  },
+  "scaleRange": [
+    0.24,
+    0.42
+  ],
+  "opacityRange": [
+    0.8,
+    1
+  ],
+  "spriteRotationOffsetDegrees": 90,
+  "death": {
+    "frameMode": "current"
+  },
+  "squashing": {
+    "threshold": 1,
+    "damagePerInteraction": 0
+  },
+  "squishable": false,
+  "baseSpeedPxPerSecond": 32,
+  "speedRange": [
+    22,
+    42
+  ],
+  "turnRateRadiansPerSecond": 0.8,
+  "pauseChancePerSecond": 0.012,
+  "pauseRangeMs": [
+    250,
+    900
+  ],
+  "boundaryMode": "clamp",
+  "wallAvoidanceRadiusPx": 140,
+  "wallAvoidanceStrength": 12,
+  "steeringDurationRangeMs": [
+    1200,
+    4200
+  ],
+  "steeringStrengthRange": [
+    0.12,
+    0.48
+  ],
+  "hoverChancePerSecond": 0.08,
+  "hoverDurationRangeMs": [
+    900,
+    2600
+  ],
+  "hoverSpeedMultiplier": 0.08,
+  "flutterFrequencyHzRange": [
+    0.4,
+    1.2
+  ],
+  "flutterRotationRadiansRange": [
+    0.004,
+    0.025
+  ],
+  "fleeRadiusPx": 1,
+  "fleeDurationMs": 1,
+  "fleeSpeedMultiplier": 1,
+  "fleeTurnRateMultiplier": 1,
+  "fleeMinimumTokenMovementPx": 0,
+  "fleeMinimumTokenSpeedPxPerSecond": 0,
+  "glow": {
+    "enabled": true,
+    "color": "#F9F5A6",
+    "radiusPercent": 100,
+    "offsetXPercent": 0,
+    "offsetYPercent": 22,
+    "opacityRange": [
+      0.65,
+      0.95
+    ],
+    "pulseFrequencyHzRange": [
+      0.45,
+      1.0
+    ],
+    "pulseRadiusRange": [
+      0.85,
+      1.15
+    ]
+  }
+}

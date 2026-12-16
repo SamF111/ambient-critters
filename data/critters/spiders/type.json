@@ -1,0 +1,175 @@
+{
+  "typeLabel": "Spiders",
+  "singularTypeLabel": "spider",
+  "pluralTypeLabel": "spiders",
+  "classification": {
+    "categoryId": "spiders",
+    "categoryLabel": "Spiders",
+    "grouped": false,
+    "categoryOrder": 30,
+    "typeOrder": 10
+  },
+  "webCaptureEligible": false,
+  "preferWebs": true,
+  "webSpawnPreferenceChance": 0.8,
+  "webSpawnMaximumSpidersPerWeb": 4,
+  "webSpawnTangentSpacingPx": 24,
+  "webSpawnMaximumPerches": 512,
+  "webBehaviourUpdateIntervalMs": 2000,
+  "webAttractionRadiusPx": 500,
+  "webAttractionStrength": 1.4,
+  "webWallMaximumDistancePx": 110,
+  "webWaitDurationRangeMs": [
+    15000,
+    35000
+  ],
+  "webLoiterContinuationChance": 1,
+  "webDepartureCooldownMs": 1500,
+  "webDestructionFleeDurationMs": 1800,
+  "webDestructionFleeSpeedMultiplier": 1.8,
+  "webDestructionFleeTurnRateMultiplier": 1.35,
+  "behaviorProfile": "wall-stalking-spider",
+  "columns": 10,
+  "rows": 5,
+  "frameCount": 10,
+  "animation": {
+    "defaultFrameSetId": "walk",
+    "frameSets": {
+      "walk": {
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "fps": 10,
+        "loop": true,
+        "omitTransparentBorders": true
+      }
+    }
+  },
+  "defaultRendering": {
+    "layerMode": "under-tokens",
+    "depthBand": "floor-crawler",
+    "zIndex": -12,
+    "depthOffset": 0
+  },
+  "scaleSpeed": {
+    "exponent": 0.45,
+    "minimumMultiplier": 0.45,
+    "maximumMultiplier": 1.8
+  },
+  "populationDensityReferenceAreaPx": 12000000,
+  "populationDensityByIntensity": {
+    "sparse": 5,
+    "light": 10,
+    "moderate": 18,
+    "heavy": 32,
+    "swarming": 60,
+    "infested": 100
+  },
+  "maximumStablePopulation": 180,
+  "warmupEnabled": true,
+  "warmupDurationSeconds": 300,
+  "warmupStepMs": 5000,
+  "warmupMaximumSteps": 80,
+  "motivation": {
+    "profileId": "predator",
+    "enabled": true,
+    "initialHunger": 0.25,
+    "hungerIncreasePerSecond": 0.001
+  },
+  "scaleRange": [
+    0.34,
+    0.52
+  ],
+  "opacityRange": [
+    0.86,
+    1
+  ],
+  "spriteRotationOffsetDegrees": 90,
+  "death": {
+    "frameMode": "current"
+  },
+  "squashing": {
+    "threshold": 2,
+    "damagePerInteraction": 1
+  },
+  "squishable": true,
+  "baseSpeedPxPerSecond": 46,
+  "speedRange": [
+    30,
+    62
+  ],
+  "turnRateRadiansPerSecond": 2.4,
+  "pauseChancePerSecond": 0.012,
+  "pauseRangeMs": [
+    180,
+    900
+  ],
+  "boundaryMode": "clamp",
+  "wallAvoidanceRadiusPx": 0,
+  "wallAvoidanceStrength": 0,
+  "steeringDurationRangeMs": [
+    450,
+    1600
+  ],
+  "steeringStrengthRange": [
+    0.35,
+    1
+  ],
+  "hoverChancePerSecond": 0,
+  "hoverDurationRangeMs": [
+    0,
+    0
+  ],
+  "hoverSpeedMultiplier": 0,
+  "flutterFrequencyHzRange": [
+    0.12,
+    0.3
+  ],
+  "flutterRotationRadiansRange": [
+    0,
+    0.018
+  ],
+  "fleeRadiusPx": 180,
+  "fleeDurationMs": 900,
+  "fleeSpeedMultiplier": 1.2,
+  "fleeTurnRateMultiplier": 1.2,
+  "fleeMinimumTokenMovementPx": 4,
+  "fleeMinimumTokenSpeedPxPerSecond": 8,
+  "wallAttractionRadiusPx": 180,
+  "wallAttractionStrength": 0.45,
+  "cornerAttractionRadiusPx": 240,
+  "cornerAttractionStrength": 0.65,
+  "wallWaitDistancePx": 18,
+  "cornerWaitDistancePx": 32,
+  "wallWaitChancePerSecond": 0.025,
+  "cornerWaitChancePerSecond": 0.09,
+  "wallWaitDurationRangeMs": [
+    1500,
+    5500
+  ],
+  "cornerWaitDurationRangeMs": [
+    3500,
+    12000
+  ],
+  "cornerDepartureCooldownMs": 2500,
+  "wallDepartureCooldownMs": 2500,
+  "preyTypeIds": [
+    "ant"
+  ],
+  "preyHuntRadiusPx": 280,
+  "preyEatRadiusPx": 16,
+  "webCapturedPreyEatRadiusPx": 24,
+  "webCapturedPreyHuntRadiusPx": 280,
+  "preyHuntSpeedMultiplier": 1.35,
+  "preyConsumedHiddenDurationMs": 20000,
+  "fedSatiatedDurationMs": 30000
+}

@@ -1,0 +1,54 @@
+AMBIENT CRITTERS — FREE-USE LICENCE
+
+Copyright (c) 2026 mintchoc. All rights reserved except as granted below.
+
+1. Scope
+
+This licence covers original Ambient Critters source code and documentation
+for which mintchoc holds the relevant rights. It does not replace licences or
+permissions belonging to other contributors or artwork creators.
+
+2. Permitted use
+
+Permission is granted, without charge, to download official Ambient Critters
+releases, install and run them in Foundry Virtual Tabletop, and keep copies
+needed for installation, updates and backups.
+
+Hosting the module in a Foundry game and allowing that game's clients to
+download and execute it as part of normal play is permitted. This does not
+permit offering the module as a separate download or package mirror.
+
+Using the module's settings, documented public API, hooks and documented
+code examples with independently written modules or macros is permitted.
+Linking to official releases and submitting bug reports is permitted.
+
+3. Uses requiring written permission
+
+Except for the permissions above, written permission from mintchoc is
+required to copy original module code into another project, modify the
+original module files, publish a modified version or fork, redistribute
+the module as a separate package, or sell or repackage it.
+
+Changing supported settings and integrating through the documented public
+API or hooks are permitted uses, rather than modifications of module files.
+
+Copyright, licence and attribution notices must be retained in permitted
+copies. No right to present another product as an official Ambient Critters
+release is granted.
+
+4. Artwork and other excluded material
+
+Artwork, promotional media and other separately licensed material retain
+their own terms, as identified in THIRD_PARTY_LICENSES.md and any applicable
+asset notices. This licence does not restrict rights granted by those terms
+and does not grant additional rights to extract, reuse, modify or resell
+commissioned artwork. Future content packs have their own stated terms.
+
+5. Warranty and existing legal rights
+
+The covered material is provided "as is", without warranties to the extent
+permitted by applicable law. Nothing in this licence restricts rights or
+exceptions that cannot lawfully be excluded.
+
+Other uses require written permission from mintchoc, obtainable through
+the official Ambient Critters repository or its published contact details.

@@ -1,0 +1,168 @@
+{
+  "typeLabel": "Cockroaches",
+  "singularTypeLabel": "cockroach",
+  "pluralTypeLabel": "cockroaches",
+  "classification": {
+    "categoryId": "insects-ground",
+    "categoryLabel": "Insects [Ground]",
+    "grouped": true,
+    "categoryOrder": 10,
+    "typeOrder": 20
+  },
+  "webCaptureEligible": true,
+  "texture": "modules/ambient-critters/assets/critters/cockroach.webp",
+  "columns": 4,
+  "rows": 5,
+  "frameCount": 4,
+  "walkingFrames": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "animation": {
+    "defaultFrameSetId": "walk",
+    "frameSets": {
+      "walk": {
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "fps": 24,
+        "loop": true
+      }
+    }
+  },
+  "defaultRendering": {
+    "layerMode": "under-tokens",
+    "depthBand": "floor-crawler",
+    "zIndex": -10,
+    "depthOffset": 0
+  },
+  "scaleSpeed": {
+    "exponent": 0.5,
+    "minimumMultiplier": 0.35,
+    "maximumMultiplier": 2.5
+  },
+  "populationDensityReferenceAreaPx": 12000000,
+  "populationDensityByIntensity": {
+    "sparse": 40,
+    "light": 80,
+    "moderate": 160,
+    "heavy": 320,
+    "swarming": 600,
+    "infested": 1000
+  },
+  "maximumStablePopulation": 3000,
+  "animationFrameModes": {
+    "CYCLE": "cycle",
+    "HOLD": "hold"
+  },
+  "visualStates": {
+    "IDLE": "idle",
+    "IDLE_TWITCH": "idle-twitch",
+    "MOVING": "moving",
+    "HIDING": "hiding"
+  },
+  "idleFrameIndex": 0,
+  "idleMovementThresholdPx": 0.25,
+  "idleTwitchMinimumIntervalMs": 6000,
+  "idleTwitchMaximumIntervalMs": 18000,
+  "idleTwitchMinimumDurationMs": 150,
+  "idleTwitchMaximumDurationMs": 450,
+  "baseSpeedPxPerSecond": 75,
+  "scaleRange": [
+    0.55,
+    0.8
+  ],
+  "opacityRange": [
+    0.9,
+    1
+  ],
+  "turnRateRadiansPerSecond": 7.5,
+  "warmupEnabled": true,
+  "warmupDurationSeconds": 60,
+  "warmupStepMs": 5000,
+  "warmupMaximumSteps": 12,
+  "motivation": {
+    "profileId": "disabled"
+  },
+  "loiterPauseChancePerSecond": 0.65,
+  "loiterPauseRangeMs": [
+    1800,
+    7000
+  ],
+  "loiterMoveBurstRangeMs": [
+    250,
+    900
+  ],
+  "avoidMovingTokens": true,
+  "avoidanceRadiusPx": 260,
+  "avoidanceMinimumTokenMovementPx": 4,
+  "avoidanceMinimumTokenSpeedPxPerSecond": 5,
+  "avoidanceApproachAlignmentThreshold": 0.1,
+  "avoidanceSnapApproachAlignmentThreshold": -0.15,
+  "avoidanceImpulseLifetimeMs": 1400,
+  "avoidanceMemoryMs": 1400,
+  "avoidanceSpeedMultiplier": 1.65,
+  "avoidanceDecelerationPerSecond": 2.4,
+  "avoidanceTurnRateMultiplier": 2.4,
+  "skitterWallFollowEnabled": true,
+  "skitterWallFollowSpeedMultiplier": 0.9,
+  "crowdingEnabled": false,
+  "crowdingRadiusPx": 90,
+  "crowdingThreshold": 3,
+  "crowdingWalkMultiplier": 1.25,
+  "crowdingTurnAwayStrength": 0.7,
+  "crowdingBurstRangeMs": [
+    900,
+    2200
+  ],
+  "darknessSeekingEnabled": true,
+  "darknessSeekingDuringWarmup": false,
+  "darknessSeekingRadiusPx": 520,
+  "darknessComfortRadiusPx": 110,
+  "darknessCheckIntervalMs": 1000,
+  "darknessSeekChancePerSecond": 0.18,
+  "darknessWalkMultiplier": 1.15,
+  "darknessTurnAwayStrength": 0.45,
+  "darknessSeekBurstRangeMs": [
+    700,
+    1600
+  ],
+  "darknessTrapAcceptanceDelayMs": 3000,
+  "darknessTrapAcceptanceDurationMs": 12000,
+  "harbourageAttractionEnabled": true,
+  "harbourageComfortRadiusPx": 240,
+  "harbourageReturnRadiusPx": 900,
+  "harbourageReturnChancePerSecond": 0.015,
+  "harbourageReturnTurnStrength": 0.2,
+  "harbourageReturnBurstRangeMs": [
+    350,
+    900
+  ],
+  "harbourageHideEnabled": true,
+  "harbourageHideChancePerSecond": 0.015,
+  "harbourageHideContactDistancePx": 18,
+  "harbourageHideFadeOutDurationMs": 500,
+  "harbourageHiddenDurationRangeMs": [
+    3000,
+    15000
+  ],
+  "harbourageReemergeFadeInDurationMs": 500,
+  "harbourageHideCooldownRangeMs": [
+    10000,
+    30000
+  ],
+  "harbouragePanicHideEnabled": true,
+  "harbouragePanicHideWallContactMemoryMs": 250,
+  "harbouragePanicHideChance": 1,
+  "hitReactionDurationMs": 220,
+  "squashing": {
+    "threshold": 2,
+    "damagePerInteraction": 1
+  },
+  "squishable": true
+}

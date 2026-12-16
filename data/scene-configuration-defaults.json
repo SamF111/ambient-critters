@@ -1,0 +1,40 @@
+{
+  "presetId": "ant-black",
+  "intensity": "moderate",
+  "scale": {
+    "default": 1,
+    "minimum": 0.1,
+    "maximum": 10,
+    "step": 0.1
+  },
+  "schoolingIntensity": {
+    "default": 0,
+    "minimum": 0,
+    "maximum": 1,
+    "step": 0.05
+  },
+  "fishOpacity": {
+    "neutral": 1,
+    "default": 0.85,
+    "minimum": 0,
+    "maximum": 1,
+    "step": 0.05
+  },
+  "fishDarkness": {
+    "neutral": 0,
+    "default": 0.3,
+    "minimum": 0,
+    "maximum": 1,
+    "step": 0.05
+  },
+  "fishTintColor": "#6aaec7",
+  "fishTintStrength": {
+    "neutral": 0,
+    "default": 0,
+    "minimum": 0,
+    "maximum": 1,
+    "step": 0.05
+  },
+  "critterElevation": 0,
+  "ignoreTimeSensitivity": false
+}

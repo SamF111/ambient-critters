@@ -1,0 +1,35 @@
+{
+  "id": "flying-ambience",
+  "label": "Flying Ambience",
+  "description": "Butterflies and small birds by day, with moths and fireflies for evening activity when a time source is available. No ground vermin; respects walls.",
+  "configuration": {
+    "ignoreTimeSensitivity": false,
+    "naturalFoodSourceMode": "off",
+    "populations": [
+      {
+        "presetId": "butterfly-blue",
+        "intensity": "moderate",
+        "scale": 1,
+        "wallPolicy": "respect"
+      },
+      {
+        "presetId": "moth-brown",
+        "intensity": "light",
+        "scale": 1,
+        "wallPolicy": "respect"
+      },
+      {
+        "presetId": "bird-robin",
+        "intensity": "sparse",
+        "scale": 1,
+        "wallPolicy": "respect"
+      },
+      {
+        "presetId": "firefly",
+        "intensity": "light",
+        "scale": 1,
+        "wallPolicy": "respect"
+      }
+    ]
+  }
+}

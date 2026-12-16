@@ -1,0 +1,56 @@
+{{!-- templates/ui/actor-config.hbs --}}
+
+<fieldset data-ambient-critters-actor-config>
+  <legend>Ambient Critters</legend>
+
+  <p class="hint">
+    Actor settings apply to all tokens for this Actor.
+  </p>
+
+  <fieldset data-ambient-critters-actor-group="attraction">
+    <legend>Attraction</legend>
+
+    <div class="form-group stacked">
+      <label for="{{controlIdPrefix}}-fly-attraction-mode">
+        Fly Attraction
+      </label>
+
+      <div class="form-fields">
+        <select
+          id="{{controlIdPrefix}}-fly-attraction-mode"
+          name="{{fieldNames.flyAttractionMode}}"
+          aria-describedby="{{controlIdPrefix}}-fly-attraction-hint"
+          {{#unless editable}}disabled{{/unless}}
+        >
+          {{#each modeOptions}}
+            <option
+              value="{{value}}"
+              {{#if selected}}selected{{/if}}
+            >
+              {{label}}
+            </option>
+          {{/each}}
+        </select>
+      </div>
+
+      <p class="hint" id="{{controlIdPrefix}}-fly-attraction-hint">
+        Choose when visible tokens for this Actor attract flies.
+      </p>
+    </div>
+
+    <ul class="hint">
+      <li><strong>Automatic:</strong> Attract flies at 0 HP in supported game systems.</li>
+      <li><strong>Never:</strong> Suppress fly attraction, including at 0 HP.</li>
+      <li><strong>Always:</strong> Attract flies regardless of HP.</li>
+    </ul>
+  </fieldset>
+
+  <fieldset data-ambient-critters-actor-group="token-behavior">
+    <legend>Token Behavior</legend>
+
+    <p class="hint">
+      Configure squashing and scare behavior on this Actor's Prototype Token.
+      Individual placed tokens can override those defaults.
+    </p>
+  </fieldset>
+</fieldset>

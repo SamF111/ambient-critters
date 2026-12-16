@@ -1,0 +1,32 @@
+{{!-- templates/ui/wall-config.hbs --}}
+
+<fieldset data-ambient-critters-wall-config>
+  <legend>Ambient Critters</legend>
+
+  <div class="form-group">
+    <label for="ambient-critters-wall-behaviour">
+      Critter Wall Behaviour
+    </label>
+
+    <div class="form-fields">
+      <select
+        id="ambient-critters-wall-behaviour"
+        name="flags.ambient-critters.wallBehaviour"
+        {{#if disabled}}disabled{{/if}}
+      >
+        {{#each wallBehaviourOptions}}
+          <option
+            value="{{value}}"
+            {{#if selected}}selected{{/if}}
+          >
+            {{label}}
+          </option>
+        {{/each}}
+      </select>
+    </div>
+
+    <p class="hint">
+      Override whether Ambient Critters ignore or respect this wall. Inherit from Scene uses the Scene wall behaviour.
+    </p>
+  </div>
+</fieldset>

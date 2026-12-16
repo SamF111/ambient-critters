@@ -1,0 +1,62 @@
+[
+  {
+    "id": "spider-black",
+    "label": "Black Spider",
+    "variant": "black",
+    "renderVariant": {
+      "id": "black",
+      "kind": "color",
+      "label": "Black",
+      "texture": "modules/ambient-critters/assets/critters/spider-black.webp"
+    },
+    "texture": "modules/ambient-critters/assets/critters/spider-black.webp"
+  },
+  {
+    "id": "spider-blue",
+    "label": "Blue Spider",
+    "variant": "blue",
+    "renderVariant": {
+      "id": "blue",
+      "kind": "color",
+      "label": "Blue",
+      "texture": "modules/ambient-critters/assets/critters/spider-blue.webp"
+    },
+    "texture": "modules/ambient-critters/assets/critters/spider-blue.webp"
+  },
+  {
+    "id": "spider-red",
+    "label": "Red Spider",
+    "variant": "red",
+    "renderVariant": {
+      "id": "red",
+      "kind": "color",
+      "label": "Red",
+      "texture": "modules/ambient-critters/assets/critters/spider-red.webp"
+    },
+    "texture": "modules/ambient-critters/assets/critters/spider-red.webp"
+  },
+  {
+    "id": "spider-white",
+    "label": "White Spider",
+    "variant": "white",
+    "renderVariant": {
+      "id": "white",
+      "kind": "color",
+      "label": "White",
+      "texture": "modules/ambient-critters/assets/critters/spider-white.webp"
+    },
+    "texture": "modules/ambient-critters/assets/critters/spider-white.webp"
+  },
+  {
+    "id": "spider-yellow",
+    "label": "Yellow Spider",
+    "variant": "yellow",
+    "renderVariant": {
+      "id": "yellow",
+      "kind": "color",
+      "label": "Yellow",
+      "texture": "modules/ambient-critters/assets/critters/spider-yellow.webp"
+    },
+    "texture": "modules/ambient-critters/assets/critters/spider-yellow.webp"
+  }
+]

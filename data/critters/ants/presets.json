@@ -1,0 +1,30 @@
+[
+  {
+    "id": "ant-black",
+    "label": "Black Ant Trails",
+    "variant": "black",
+    "texture": "modules/ambient-critters/assets/critters/ant-black.webp",
+    "trailDisturbance": {
+      "radiusPx": 120,
+      "strengthLoss": 0.35,
+      "addsInfluence": true,
+      "influenceRadiusPx": 180,
+      "influenceMagnitude": 1,
+      "influenceDurationMs": 120000
+    }
+  },
+  {
+    "id": "ant-red",
+    "label": "Red Ant Trails",
+    "variant": "red",
+    "texture": "modules/ambient-critters/assets/critters/ant-red.webp",
+    "trailDisturbance": {
+      "radiusPx": 120,
+      "strengthLoss": 0.35,
+      "addsInfluence": true,
+      "influenceRadiusPx": 180,
+      "influenceMagnitude": 1,
+      "influenceDurationMs": 120000
+    }
+  }
+]

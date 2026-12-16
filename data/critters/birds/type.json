@@ -1,0 +1,225 @@
+{
+  "typeLabel": "Birds",
+  "singularTypeLabel": "bird",
+  "pluralTypeLabel": "birds",
+  "classification": {
+    "categoryId": "birds",
+    "categoryLabel": "Birds",
+    "grouped": false,
+    "categoryOrder": 40,
+    "typeOrder": 10
+  },
+  "behaviorProfile": "small-bird-forager",
+  "columns": 3,
+  "rows": 8,
+  "frameCount": 3,
+  "animation": {
+    "defaultFrameSetId": "flying",
+    "frameSets": {
+      "flying": {
+        "frames": [
+          3,
+          4,
+          5
+        ],
+        "fps": 10,
+        "loop": true,
+        "omitTransparentBorders": true
+      },
+      "walking": {
+        "frames": [
+          18,
+          19,
+          20
+        ],
+        "fps": 7,
+        "loop": true,
+        "omitTransparentBorders": true,
+        "spriteRotationOffsetDegrees": 180
+      }
+    }
+  },
+  "defaultRendering": {
+    "layerMode": "above-tokens",
+    "depthBand": "flying",
+    "zIndex": 25,
+    "depthOffset": 0
+  },
+  "scaleSpeed": {
+    "exponent": 0.2,
+    "minimumMultiplier": 0.7,
+    "maximumMultiplier": 1.35
+  },
+  "populationDensityReferenceAreaPx": 12000000,
+  "populationDensityByIntensity": {
+    "sparse": 3,
+    "light": 6,
+    "moderate": 12,
+    "heavy": 24,
+    "swarming": 48,
+    "infested": 90
+  },
+  "maximumStablePopulation": 120,
+  "warmupEnabled": true,
+  "warmupDurationSeconds": 20,
+  "warmupStepMs": 500,
+  "warmupMaximumSteps": 60,
+  "activityByHour": [
+    [
+      0,
+      0
+    ],
+    [
+      5.5,
+      0
+    ],
+    [
+      7,
+      0.5
+    ],
+    [
+      9,
+      1
+    ],
+    [
+      17,
+      1
+    ],
+    [
+      19,
+      0.3
+    ],
+    [
+      20.5,
+      0
+    ]
+  ],
+  "inactiveFadeOutDurationMs": 2000,
+  "motivation": {
+    "profileId": "predator",
+    "enabled": true,
+    "initialHunger": 0.25,
+    "hungerIncreasePerSecond": 0.0015
+  },
+  "scaleRange": [
+    0.72,
+    1.05
+  ],
+  "opacityRange": [
+    0.92,
+    1
+  ],
+  "spriteRotationOffsetDegrees": 90,
+  "death": {
+    "frameMode": "current"
+  },
+  "squashing": {
+    "threshold": 1,
+    "damagePerInteraction": 0
+  },
+  "squishable": false,
+  "baseSpeedPxPerSecond": 112,
+  "speedRange": [
+    92,
+    148
+  ],
+  "turnRateRadiansPerSecond": 2.35,
+  "pauseChancePerSecond": 0.006,
+  "pauseRangeMs": [
+    80,
+    260
+  ],
+  "boundaryMode": "clamp",
+  "wallAvoidanceRadiusPx": 180,
+  "wallAvoidanceStrength": 120,
+  "steeringDurationRangeMs": [
+    180,
+    620
+  ],
+  "steeringStrengthRange": [
+    0.5,
+    1.4
+  ],
+  "hoverChancePerSecond": 0.006,
+  "hoverDurationRangeMs": [
+    120,
+    360
+  ],
+  "hoverSpeedMultiplier": 0.5,
+  "flutterFrequencyHzRange": [
+    0.15,
+    0.45
+  ],
+  "flutterRotationRadiansRange": [
+    0.004,
+    0.018
+  ],
+  "fleeRadiusPx": 300,
+  "fleeDurationMs": 1800,
+  "fleeSpeedMultiplier": 1.55,
+  "fleeTurnRateMultiplier": 1.45,
+  "fleeMinimumTokenMovementPx": 4,
+  "fleeMinimumTokenSpeedPxPerSecond": 8,
+  "flightDurationRangeMs": [
+    6000,
+    18000
+  ],
+  "groundDurationRangeMs": [
+    12000,
+    28000
+  ],
+  "landingChancePerSecond": 0.045,
+  "takeoffChancePerSecond": 0.006,
+  "groundSpeedMultiplier": 0.24,
+  "groundIdleChancePerSecond": 0.16,
+  "groundIdleDurationRangeMs": [
+    1600,
+    5200
+  ],
+  "groundGatherChancePerSecond": 0.035,
+  "groundGatherSearchRadiusPx": 420,
+  "groundGatherArrivalRadiusPx": 28,
+  "groundGatherSpeedMultiplier": 0.9,
+  "groundGatherOffsetRangePx": [
+    28,
+    82
+  ],
+  "groundGatherIdleDurationRangeMs": [
+    2400,
+    7600
+  ],
+  "flightSpeedMultiplier": 1,
+  "offscreenHardLimitPx": 360,
+  "orbitRadiusRangePx": [
+    90,
+    240
+  ],
+  "orbitAngularSpeedRangeRadiansPerSecond": [
+    0.35,
+    0.85
+  ],
+  "orbitRadialCorrectionStrength": 1.55,
+  "groundPreyTypeIds": [
+    "ant",
+    "spider"
+  ],
+  "groundPreyHuntRadiusPx": 260,
+  "groundPreyEatRadiusPx": 20,
+  "groundPreyHuntSpeedMultiplier": 0.95,
+  "groundPreyConsumedHiddenDurationMs": 24000,
+  "flyingPreyTypeIds": [
+    "moth",
+	"fly"
+  ],
+  "flyingPreyHuntRadiusPx": 560,
+  "flyingPreyEatRadiusPx": 38,
+  "flyingPreyHuntSpeedMultiplier": 1.28,
+  "flyingPreyAvoidanceRadiusPx": 58,
+  "flyingPreyPeelAwayDurationMs": 900,
+  "flyingPreyConsumedHiddenDurationMs": 18000,
+  "fedSatiatedDurationMs": 30000,
+  "tokenApproachRadiusPx": 260,
+  "landingAvoidanceRadiusPx": 320,
+  "tokenApproachMinimumMovementPx": 4,
+  "tokenApproachMinimumSpeedPxPerSecond": 8
+}

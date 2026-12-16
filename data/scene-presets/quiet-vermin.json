@@ -1,0 +1,29 @@
+{
+  "id": "quiet-vermin",
+  "label": "Quiet Vermin",
+  "description": "Low-density ants, cockroaches, and flies for kitchens, streets, ruins, and cellars. Respects walls and time-of-day activity when available.",
+  "configuration": {
+    "ignoreTimeSensitivity": false,
+    "naturalFoodSourceMode": "subtle",
+    "populations": [
+      {
+        "presetId": "ant-black",
+        "intensity": "light",
+        "scale": 1,
+        "wallPolicy": "respect"
+      },
+      {
+        "presetId": "cockroach-brown",
+        "intensity": "sparse",
+        "scale": 1,
+        "wallPolicy": "respect"
+      },
+      {
+        "presetId": "fly-black",
+        "intensity": "sparse",
+        "scale": 1,
+        "wallPolicy": "respect"
+      }
+    ]
+  }
+}

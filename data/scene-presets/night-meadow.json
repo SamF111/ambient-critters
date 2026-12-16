@@ -1,0 +1,23 @@
+{
+  "id": "night-meadow",
+  "label": "Night Meadow",
+  "description": "Glowing fireflies and sparse moths for night gardens and woodland. Respects walls and activity schedules when available; set Scene lighting separately.",
+  "configuration": {
+    "ignoreTimeSensitivity": false,
+    "naturalFoodSourceMode": "off",
+    "populations": [
+      {
+        "presetId": "firefly",
+        "intensity": "moderate",
+        "scale": 1.5,
+        "wallPolicy": "respect"
+      },
+      {
+        "presetId": "moth-brown",
+        "intensity": "sparse",
+        "scale": 1,
+        "wallPolicy": "respect"
+      }
+    ]
+  }
+}

@@ -1,0 +1,655 @@
+{{!-- templates/ui/scene-config.hbs --}}
+
+<section
+  class="tab scrollable {{tabs.ambientCritters.cssClass}}"
+  data-group="sheet"
+  data-tab="ambientCritters"
+  data-application-part="ambientCritters"
+  data-ambient-critters-scene-config
+>
+  <fieldset>
+    <legend>Ambient Critters</legend>
+
+    {{#if scenePresetControl.available}}
+      <div class="form-group">
+        <label
+          for="{{controlIdPrefix}}-preset"
+          title="{{scenePresetControl.description}}"
+        >
+          {{scenePresetControl.label}}
+        </label>
+
+        <div class="form-fields">
+          <select
+            id="{{controlIdPrefix}}-preset"
+            title="{{scenePresetControl.description}}"
+            data-ambient-critters-scene-preset-select
+            {{#unless editable}}disabled{{/unless}}
+          >
+            <option
+              value=""
+              title="{{scenePresetControl.description}}"
+            >
+              Select preset
+            </option>
+
+            {{#each scenePresetControl.options}}
+              <option
+                value="{{value}}"
+                title="{{description}}"
+                data-ambient-critters-scene-preset-value="{{formValue}}"
+                data-ambient-critters-scene-preset-expected-region-tags="{{expectedRegionTagsValue}}"
+                data-ambient-critters-scene-preset-missing-region-tags="{{missingRegionTagsValue}}"
+                data-ambient-critters-scene-preset-warning-message="{{regionWarning}}"
+              >
+                {{label}}
+              </option>
+            {{/each}}
+          </select>
+
+          <button
+            type="button"
+            title="{{scenePresetControl.description}}"
+            data-ambient-critters-apply-scene-preset
+            {{#unless editable}}disabled{{/unless}}
+          >
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            {{scenePresetControl.applyLabel}}
+          </button>
+        </div>
+
+        <p
+          class="hint"
+          data-ambient-critters-scene-preset-region-warning
+          aria-live="polite"
+          hidden
+          style="color: var(--color-level-warning, #9f5f00);"
+        ></p>
+      </div>
+    {{/if}}
+
+    <div class="form-group">
+      <label
+        for="{{controlIdPrefix}}-ignore-time-sensitivity"
+        title="{{fieldDescriptions.ignoreTimeSensitivity}}"
+      >
+        {{fieldLabels.ignoreTimeSensitivity}}
+      </label>
+
+      <div class="form-fields">
+        <input
+          id="{{controlIdPrefix}}-ignore-time-sensitivity"
+          type="checkbox"
+          title="{{fieldDescriptions.ignoreTimeSensitivity}}"
+          name="{{fieldNames.ignoreTimeSensitivity}}"
+          {{checked configuration.ignoreTimeSensitivity}}
+          {{#if dependentControlsDisabled}}disabled{{/if}}
+        />
+      </div>
+    </div>
+
+    <input
+      type="hidden"
+      name="{{fieldNames.naturalFoodSourceMode}}"
+      value="{{naturalFoodSourceMode}}"
+      data-ambient-critters-natural-food-source-mode
+    />
+
+    <input
+      type="hidden"
+      name="{{fieldNames.populations}}"
+      value="{{populationsControl.formValue}}"
+      data-dtype="JSON"
+      data-ambient-critters-populations-json
+    />
+
+    <fieldset data-ambient-critters-populations-editor>
+      <legend title="{{populationsControl.description}}">{{populationsControl.label}}</legend>
+      <p class="hint">
+        Ambient Critters runs whenever at least one population is configured. Remove all populations to disable it for this Scene.
+      </p>
+      <div data-ambient-critters-population-list>
+        {{#each populationsControl.renderEntries}}
+          {{#if isTemplate}}
+            <template data-ambient-critters-population-template>
+          {{/if}}
+
+          <details
+            data-ambient-critters-population
+            data-ambient-critters-population-index="{{index}}"
+            {{#if expanded}}open{{/if}}
+          >
+            <summary
+              title="Open this population's settings."
+              data-ambient-critters-population-summary
+            >
+              <strong data-ambient-critters-population-title>{{title}}</strong>
+              <span aria-hidden="true"> — </span>
+              <span data-ambient-critters-population-summary-text>{{summary}}</span>
+            </summary>
+
+            <input
+              type="hidden"
+              value="{{id}}"
+              data-ambient-critters-population-field="id"
+            />
+
+            <div class="form-group">
+              <label title="{{../fieldDescriptions.critterTypeId}}">{{../fieldLabels.critterTypeId}}</label>
+
+              <div class="form-fields">
+                <select
+                  title="{{../fieldDescriptions.critterTypeId}}"
+                  data-ambient-critters-population-field="typeId"
+                  data-ambient-critters-critter-type-select
+                  data-ambient-critters-population-control
+                  {{#if ../dependentControlsDisabled}}disabled{{/if}}
+                >
+                  {{#each typeOptionSections}}
+                    {{#if grouped}}
+                      <optgroup label="{{label}}">
+                        {{#each options}}
+                          <option
+                            value="{{value}}"
+                            title="{{label}}"
+                            {{#if selected}}selected{{/if}}
+                          >
+                            {{label}}
+                          </option>
+                        {{/each}}
+                      </optgroup>
+                    {{else}}
+                      {{#each options}}
+                        <option
+                          value="{{value}}"
+                          title="{{label}}"
+                          {{#if selected}}selected{{/if}}
+                        >
+                          {{label}}
+                        </option>
+                      {{/each}}
+                    {{/if}}
+                  {{/each}}
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label title="{{../fieldDescriptions.critterSubsetId}}">{{../fieldLabels.critterSubsetId}}</label>
+
+              <div class="form-fields">
+                <select
+                  title="{{../fieldDescriptions.critterSubsetId}}"
+                  data-ambient-critters-population-field="presetId"
+                  data-ambient-critters-critter-subset-select
+                  data-ambient-critters-population-control
+                  {{#if ../dependentControlsDisabled}}disabled{{/if}}
+                >
+                  {{#each subsetOptions}}
+                    <option
+                      value="{{value}}"
+                      title="{{label}}"
+                      data-ambient-critters-preset-type-id="{{typeId}}"
+                      data-ambient-critters-supports-natural-food-sources="{{#if supportsNaturalFoodSources}}true{{else}}false{{/if}}"
+                      {{#unless visible}}hidden disabled{{/unless}}
+                      {{#if selected}}selected{{/if}}
+                    >
+                      {{label}}
+                    </option>
+                  {{/each}}
+                </select>
+              </div>
+            </div>
+
+            <details
+              data-ambient-critters-population-natural-food-source-details
+              {{#unless supportsNaturalFoodSources}}hidden{{/unless}}
+            >
+              <summary title="{{../fieldDescriptions.naturalFoodSourceMode}}">
+                <strong>Ant Behaviour</strong>
+                <span aria-hidden="true"> - </span>
+                <span>{{../fieldLabels.naturalFoodSourceMode}}</span>
+              </summary>
+
+              <div class="form-group">
+                <label title="{{../fieldDescriptions.naturalFoodSourceMode}}">{{../fieldLabels.naturalFoodSourceMode}}</label>
+
+                <div class="form-fields">
+                  <select
+                    title="{{../fieldDescriptions.naturalFoodSourceMode}}"
+                    data-ambient-critters-population-natural-food-source-mode
+                    data-ambient-critters-population-control
+                    {{#if ../dependentControlsDisabled}}disabled{{/if}}
+                  >
+                    {{#each ../naturalFoodSourceModeOptions}}
+                      <option
+                        value="{{value}}"
+                        title="{{description}}"
+                        {{#if selected}}selected{{/if}}
+                      >
+                        {{label}}
+                      </option>
+                    {{/each}}
+                  </select>
+                </div>
+              </div>
+            </details>
+
+            <div class="form-group">
+              <label title="{{../densityControl.description}}">{{../densityControl.label}}</label>
+
+              <div class="form-fields">
+                <select
+                  title="{{../densityControl.description}}"
+                  data-ambient-critters-population-field="intensity"
+                  data-ambient-critters-population-control
+                  {{#if ../dependentControlsDisabled}}disabled{{/if}}
+                >
+                  {{#each intensityOptions}}
+                    <option
+                      value="{{value}}"
+                      title="{{description}}"
+                      {{#if selected}}selected{{/if}}
+                    >
+                      {{label}}
+                    </option>
+                  {{/each}}
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label title="{{../fieldDescriptions.scale}}">{{../fieldLabels.scale}}</label>
+
+              <div class="form-fields">
+                <input
+                  type="number"
+                  title="{{../fieldDescriptions.scale}}"
+                  value="{{scale}}"
+                  min="{{../scaleControl.minimum}}"
+                  max="{{../scaleControl.maximum}}"
+                  step="{{../scaleControl.step}}"
+                  inputmode="decimal"
+                  data-ambient-critters-population-field="scale"
+                  data-ambient-critters-population-control
+                  {{#if ../dependentControlsDisabled}}disabled{{/if}}
+                />
+              </div>
+            </div>
+
+            <input
+              type="hidden"
+              value="{{renderOverrideMode}}"
+              data-ambient-critters-population-field="renderOverrideMode"
+            />
+
+            <input
+              type="hidden"
+              value="{{renderLayerMode}}"
+              data-ambient-critters-population-field="renderLayerMode"
+            />
+
+            <input
+              type="hidden"
+              value="{{renderDepthBand}}"
+              data-ambient-critters-population-field="renderDepthBand"
+            />
+
+            <input
+              type="hidden"
+              value="{{renderZIndex}}"
+              data-ambient-critters-population-field="renderZIndex"
+            />
+
+            <input
+              type="hidden"
+              value="{{levelProviderMode}}"
+              data-ambient-critters-population-field="levelProviderMode"
+            />
+
+            <input
+              type="hidden"
+              value="{{levelSelectionMode}}"
+              data-ambient-critters-population-field="levelSelectionMode"
+            />
+
+            <input
+              type="hidden"
+              value="{{levelId}}"
+              data-ambient-critters-population-field="levelId"
+            />
+
+            {{#if ../showLevelControls}}
+              <div class="form-group">
+                <label title="{{../fieldDescriptions.critterElevation}}">{{../fieldLabels.critterElevation}}</label>
+
+                <div class="form-fields">
+                  <select
+                    title="{{../fieldDescriptions.critterElevation}}"
+                    data-ambient-critters-population-field="critterElevation"
+                    data-ambient-critters-elevation-select
+                    data-ambient-critters-population-control
+                    {{#if ../dependentControlsDisabled}}disabled{{/if}}
+                  >
+                    {{#each levelOptions}}
+                      <option
+                        value="{{value}}"
+                        data-ambient-critters-level-id="{{levelId}}"
+                        {{#if selected}}selected{{/if}}
+                      >
+                        {{label}}
+                      </option>
+                    {{/each}}
+                  </select>
+                </div>
+              </div>
+            {{else}}
+              <input
+                type="hidden"
+                value="{{critterElevation}}"
+                data-ambient-critters-population-field="critterElevation"
+              />
+            {{/if}}
+
+            <div class="form-group" data-ambient-critters-population-hunting {{#unless supportsSpiderHunting}}hidden{{/unless}}>
+              <label>Ant Hunting</label>
+              <div class="form-fields">
+                <input type="range" value="{{spiderHunting}}" min="0" max="1" step="0.05" aria-label="Ant Hunting"
+                  data-ambient-critters-population-field="spiderHunting" data-ambient-critters-population-control
+                  {{#if ../dependentControlsDisabled}}disabled{{/if}} />
+              </div>
+              <p class="hint">How readily spiders start pursuing nearby ants. 0 disables pursuit; 1 keeps normal hunting. Lower values favour waiting or wandering. Nearby feeding and web captures still work.</p>
+            </div>
+
+            <details data-ambient-critters-population-web-details {{#unless supportsLocalWebs}}hidden{{/unless}}>
+              <summary><strong>Spider Webs</strong></summary>
+              <p class="hint">Place webs in wall corners and narrow gaps. Small critters can become caught; large critters and Actor tokens break webs.</p>
+              <div class="form-group">
+                <label>Enable Webs</label>
+                <div class="form-fields">
+                  <input type="checkbox" data-ambient-critters-population-field="websEnabled"
+                    data-ambient-critters-population-control {{#if websEnabled}}checked{{/if}}
+                    {{#if ../dependentControlsDisabled}}disabled{{/if}} />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Web Size (grid spaces)</label>
+                <div class="form-fields">
+                  <input type="number" value="{{webSize}}" min="0.25" max="4" step="0.25"
+                    data-ambient-critters-population-field="webSize" data-ambient-critters-population-control
+                    {{#if ../dependentControlsDisabled}}disabled{{/if}} />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Web Density</label>
+                <div class="form-fields">
+                  <input type="range" value="{{webDensity}}" min="0" max="1" step="0.05"
+                    data-ambient-critters-population-field="webDensity" data-ambient-critters-population-control
+                    {{#if ../dependentControlsDisabled}}disabled{{/if}} />
+                </div>
+                <p class="hint">The fraction of suitable sites to use, up to 64 webs per population.</p>
+              </div>
+            </details>
+
+            <details
+              data-ambient-critters-population-schooling-details
+              {{#unless supportsSchooling}}hidden{{/unless}}
+            >
+              <summary title="{{../fieldDescriptions.schoolingIntensity}}">
+                <strong>Fish Appearance &amp; Behaviour</strong>
+                <span aria-hidden="true"> - </span>
+                <span>{{../fieldLabels.schoolingIntensity}}</span>
+              </summary>
+
+              <div class="form-group">
+                <label title="{{../fieldDescriptions.fishOpacity}}">{{../fieldLabels.fishOpacity}}</label>
+
+                <div class="form-fields">
+                  <input
+                    type="range"
+                    title="{{../fieldDescriptions.fishOpacity}}"
+                    value="{{fishOpacity}}"
+                    min="{{../populationsControl.fishOpacityMinimum}}"
+                    max="{{../populationsControl.fishOpacityMaximum}}"
+                    step="{{../populationsControl.fishOpacityStep}}"
+                    data-ambient-critters-population-field="fishOpacity"
+                    data-ambient-critters-population-control
+                    {{#if ../dependentControlsDisabled}}disabled{{/if}}
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label title="{{../fieldDescriptions.fishDarkness}}">{{../fieldLabels.fishDarkness}}</label>
+
+                <div class="form-fields">
+                  <input
+                    type="range"
+                    title="{{../fieldDescriptions.fishDarkness}}"
+                    value="{{fishDarkness}}"
+                    min="{{../populationsControl.fishDarknessMinimum}}"
+                    max="{{../populationsControl.fishDarknessMaximum}}"
+                    step="{{../populationsControl.fishDarknessStep}}"
+                    data-ambient-critters-population-field="fishDarkness"
+                    data-ambient-critters-population-control
+                    {{#if ../dependentControlsDisabled}}disabled{{/if}}
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label title="{{../fieldDescriptions.fishTintColor}}">{{../fieldLabels.fishTintColor}}</label>
+
+                <div class="form-fields">
+                  <input
+                    type="color"
+                    title="{{../fieldDescriptions.fishTintColor}}"
+                    value="{{fishTintColor}}"
+                    data-ambient-critters-population-field="fishTintColor"
+                    data-ambient-critters-fish-tint-color
+                    data-ambient-critters-population-control
+                    {{#if ../dependentControlsDisabled}}disabled{{/if}}
+                  />
+
+                  <button
+                    type="button"
+                    title="{{../fieldDescriptions.fishTintColor}}"
+                    data-ambient-critters-fish-tint-sampler
+                    data-ambient-critters-population-control
+                    {{#if ../dependentControlsDisabled}}disabled{{/if}}
+                  >
+                    <i class="fa-solid fa-eye-dropper"></i>
+                    Sample
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label title="{{../fieldDescriptions.fishTintStrength}}">{{../fieldLabels.fishTintStrength}}</label>
+
+                <div class="form-fields">
+                  <input
+                    type="range"
+                    title="{{../fieldDescriptions.fishTintStrength}}"
+                    value="{{fishTintStrength}}"
+                    min="{{../populationsControl.fishTintStrengthMinimum}}"
+                    max="{{../populationsControl.fishTintStrengthMaximum}}"
+                    step="{{../populationsControl.fishTintStrengthStep}}"
+                    data-ambient-critters-population-field="fishTintStrength"
+                    data-ambient-critters-fish-tint-strength
+                    data-ambient-critters-population-control
+                    {{#if ../dependentControlsDisabled}}disabled{{/if}}
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label title="{{../fieldDescriptions.schoolingIntensity}}">{{../fieldLabels.schoolingIntensity}}</label>
+
+                <div class="form-fields">
+                  <input
+                    type="range"
+                    title="{{../fieldDescriptions.schoolingIntensity}}"
+                    value="{{schoolingIntensity}}"
+                    min="{{../populationsControl.schoolingIntensityMinimum}}"
+                    max="{{../populationsControl.schoolingIntensityMaximum}}"
+                    step="{{../populationsControl.schoolingIntensityStep}}"
+                    data-ambient-critters-population-field="schoolingIntensity"
+                    data-ambient-critters-population-schooling-intensity
+                    data-ambient-critters-population-control
+                    {{#if ../dependentControlsDisabled}}disabled{{/if}}
+                  />
+                </div>
+              </div>
+            </details>
+
+            <details data-ambient-critters-population-region-details>
+              <summary title="Configure Region tag matching. Region role tags support * wildcards.">
+                <strong>Region Behaviour</strong>
+                <span aria-hidden="true"> - </span>
+                <span data-ambient-critters-population-region-summary-text>{{regionRestrictionSummary}}</span>
+              </summary>
+
+              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 0.75rem;">
+                <div class="form-group stacked" style="margin: 0;">
+                  <label title="{{../fieldDescriptions.confineRegionTags}}">{{../fieldLabels.confineRegionTags}}</label>
+
+                  <div class="form-fields">
+                    <textarea
+                      rows="2"
+                      title="{{../fieldDescriptions.confineRegionTags}}"
+                      data-ambient-critters-population-confine-region-tags-input
+                      data-ambient-critters-population-control
+                      {{#if ../dependentControlsDisabled}}disabled{{/if}}
+                    >{{confineRegionTagsInputValue}}</textarea>
+                  </div>
+                </div>
+
+                <div class="form-group stacked" style="margin: 0;">
+                  <label title="{{../fieldDescriptions.spawnRegionTags}}">{{../fieldLabels.spawnRegionTags}}</label>
+
+                  <div class="form-fields">
+                    <textarea
+                      rows="2"
+                      title="{{../fieldDescriptions.spawnRegionTags}}"
+                      data-ambient-critters-population-spawn-region-tags-input
+                      data-ambient-critters-population-control
+                      {{#if ../dependentControlsDisabled}}disabled{{/if}}
+                    >{{spawnRegionTagsInputValue}}</textarea>
+                  </div>
+                </div>
+
+                <div class="form-group stacked" style="margin: 0;">
+                  <label title="{{../fieldDescriptions.excludeRegionTags}}">{{../fieldLabels.excludeRegionTags}}</label>
+
+                  <div class="form-fields">
+                    <textarea
+                      rows="2"
+                      title="{{../fieldDescriptions.excludeRegionTags}}"
+                      data-ambient-critters-population-exclude-region-tags-input
+                      data-ambient-critters-population-control
+                      {{#if ../dependentControlsDisabled}}disabled{{/if}}
+                    >{{excludeRegionTagsInputValue}}</textarea>
+                  </div>
+                </div>
+
+                <div class="form-group stacked" style="margin: 0;">
+                  <label title="{{../fieldDescriptions.occludedRegionTags}}">{{../fieldLabels.occludedRegionTags}}</label>
+
+                  <div class="form-fields">
+                    <textarea
+                      rows="2"
+                      title="{{../fieldDescriptions.occludedRegionTags}}"
+                      data-ambient-critters-population-occluded-region-tags-input
+                      data-ambient-critters-population-control
+                      {{#if ../dependentControlsDisabled}}disabled{{/if}}
+                    >{{occludedRegionTagsInputValue}}</textarea>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details data-ambient-critters-population-wall-details>
+              <summary title="{{../fieldDescriptions.wallPolicy}}">
+                <strong>Wall Behaviour</strong>
+                <span aria-hidden="true"> - </span>
+                <span data-ambient-critters-population-wall-summary-text>{{wallBehaviourSummary}}</span>
+              </summary>
+
+              <div class="form-group">
+                <label title="{{../fieldDescriptions.wallPolicy}}">{{../fieldLabels.wallPolicy}}</label>
+
+                <div class="form-fields">
+                  <select
+                    title="{{../fieldDescriptions.wallPolicy}}"
+                    data-ambient-critters-population-field="wallPolicy"
+                    data-ambient-critters-population-control
+                    {{#if ../dependentControlsDisabled}}disabled{{/if}}
+                  >
+                    {{#each wallPolicyOptions}}
+                      <option
+                        value="{{value}}"
+                        title="{{description}}"
+                        {{#if selected}}selected{{/if}}
+                      >
+                        {{label}}
+                      </option>
+                    {{/each}}
+                  </select>
+                </div>
+              </div>
+
+            </details>
+
+            <div class="form-group">
+              <label></label>
+
+              <div class="form-fields">
+                <button
+                  type="button"
+                  title="Duplicate this critter population with a new stable ID."
+                  data-ambient-critters-duplicate-population
+                  {{#if ../dependentControlsDisabled}}disabled{{/if}}
+                >
+                  <i class="fa-solid fa-copy"></i>
+                  Duplicate
+                </button>
+
+                <button
+                  type="button"
+                  title="Remove this critter population."
+                  data-ambient-critters-remove-population
+                  {{#if ../dependentControlsDisabled}}disabled{{/if}}
+                >
+                  <i class="fa-solid fa-trash"></i>
+                  {{../populationsControl.removeLabel}}
+                </button>
+              </div>
+            </div>
+          </details>
+
+          {{#if isTemplate}}
+            </template>
+          {{/if}}
+        {{/each}}
+      </div>
+
+      <div class="form-group">
+        <label></label>
+
+        <div class="form-fields">
+          <button
+            type="button"
+            title="Add a new critter population."
+            data-ambient-critters-add-population
+            {{#if dependentControlsDisabled}}disabled{{/if}}
+          >
+            <i class="fa-solid fa-plus"></i>
+            {{populationsControl.addLabel}}
+          </button>
+        </div>
+      </div>
+    </fieldset>
+  </fieldset>
+</section>
+

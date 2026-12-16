@@ -1,0 +1,35 @@
+{
+  "id": "nocturnal-cave",
+  "label": "Nocturnal Cave",
+  "description": "Bats, moths, sparse cockroaches, and spiders for caves and dark interiors. Respects walls; bats follow nocturnal activity and roost when inactive if a time source is available.",
+  "configuration": {
+    "ignoreTimeSensitivity": false,
+    "naturalFoodSourceMode": "off",
+    "populations": [
+      {
+        "presetId": "bat-black",
+        "intensity": "moderate",
+        "scale": 1,
+        "wallPolicy": "respect"
+      },
+      {
+        "presetId": "moth-brown",
+        "intensity": "light",
+        "scale": 1,
+        "wallPolicy": "respect"
+      },
+      {
+        "presetId": "cockroach-brown",
+        "intensity": "sparse",
+        "scale": 1,
+        "wallPolicy": "respect"
+      },
+      {
+        "presetId": "spider-black",
+        "intensity": "sparse",
+        "scale": 1,
+        "wallPolicy": "respect"
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "id": "butterfly-blue",
+    "label": "Blue Butterflies",
+    "variant": "blue",
+    "texture": "modules/ambient-critters/assets/critters/butterfly-blue.webp"
+  }
+]

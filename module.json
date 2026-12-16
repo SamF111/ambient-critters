@@ -1,0 +1,46 @@
+{
+  "id": "ambient-critters",
+  "title": "Ambient Critters",
+  "description": "<p><strong>Ambient Critters</strong> adds persistent, locally rendered scene wildlife to Foundry Virtual Tabletop: ants, cockroaches, butterflies, moths, flies, fireflies, fish, birds, spiders, and bats.</p><p>Optional integration with <strong>Phil's Day&amp;Night Cycle</strong> makes critter activity time-aware, with species-specific daytime and nocturnal schedules. <strong>Dynamic Webs</strong> optionally adds web capture and spider feeding interactions.</p><p>Ambient Critters works independently of both companions. Wildlife does not change token movement, targeting, automation, or game mechanics.</p>",
+  "version": "0.1.0",
+  "readme": "README.md",
+  "license": "LICENSE",
+  "authors": [
+    {
+      "name": "mintchoc",
+      "url": "https://github.com/SamF111"
+    }
+  ],
+  "compatibility": {
+    "minimum": 13,
+    "verified": 14
+  },
+  "relationships": {
+    "recommends": [
+      {
+        "id": "levels",
+        "type": "module",
+        "reason": "Optional integration for Foundry v13 worlds. Ambient Critters can use theripper93's Levels when available; Foundry v14 and later use native Scene elevation instead."
+      },
+      {
+        "id": "phils-day-night-cycle",
+        "type": "module",
+        "manifest": "https://github.com/PhilsModules/phils-day-night-cycle/releases/latest/download/module.json",
+        "reason": "Optional time-of-day integration. Enables species activity schedules using Phil's Day&Night Cycle's in-game time and configured offsets. Ambient Critters works without it, with time sensitivity bypassed."
+      },
+      {
+        "id": "dynamic-webs",
+        "type": "module",
+        "manifest": "https://github.com/SamF111/dynamic-webs/releases/download/v1.0.0/module.json",
+        "reason": "Optional companion for interactive spider webs. Eligible small critters can become trapped, escape after 60 seconds, or be eaten by spiders. Ambient Critters and Dynamic Webs each remain functional as standalone modules."
+      }
+    ]
+  },
+  "socket": true,
+  "esmodules": [
+    "scripts/ambient-critters.js"
+  ],
+  "url": "https://github.com/SamF111/ambient-critters",
+  "manifest": "https://github.com/SamF111/ambient-critters/releases/latest/download/module.json",
+  "download": "https://github.com/SamF111/ambient-critters/releases/download/v0.1.0/ambient-critters-0.1.0.zip"
+}

@@ -1,0 +1,140 @@
+{
+  "typeLabel": "Ants",
+  "singularTypeLabel": "ant",
+  "pluralTypeLabel": "ants",
+  "classification": {
+    "categoryId": "insects-ground",
+    "categoryLabel": "Insects [Ground]",
+    "grouped": true,
+    "categoryOrder": 10,
+    "typeOrder": 10
+  },
+  "webCaptureEligible": true,
+  "columns": 8,
+  "rows": 8,
+  "frameCount": 62,
+  "animation": {
+    "defaultFrameSetId": "walk",
+    "frameSets": {
+      "walk": {
+        "fps": 100,
+        "loop": true
+      }
+    }
+  },
+  "defaultRendering": {
+    "layerMode": "under-tokens",
+    "depthBand": "floor-crawler",
+    "zIndex": -20,
+    "depthOffset": 0
+  },
+  "scaleSpeed": {
+    "exponent": 0.5,
+    "minimumMultiplier": 0.35,
+    "maximumMultiplier": 2.5
+  },
+  "populationDensityReferenceAreaPx": 12000000,
+  "populationDensityByIntensity": {
+    "sparse": 125,
+    "light": 250,
+    "moderate": 500,
+    "heavy": 1000,
+    "swarming": 3000,
+    "infested": 5000
+  },
+  "maximumStablePopulation": 5000,
+  "warmupEnabled": true,
+  "warmupDurationSeconds": 100,
+  "warmupStepMs": 5000,
+  "warmupMaximumSteps": 26,
+  "motivation": {
+    "profileId": "disabled"
+  },
+  "behaviorProfile": "ant-forager",
+  "scaleRange": [
+    0.07,
+    0.11
+  ],
+  "opacityRange": [
+    0.8,
+    1
+  ],
+  "spriteRotationOffsetDegrees": 90,
+  "death": {
+    "frameMode": "current"
+  },
+  "squashing": {
+    "threshold": 1,
+    "damagePerInteraction": 1
+  },
+  "squishable": true,
+  "squashTrailDisturbanceRadiusPx": 120,
+  "squashTrailDisturbanceStrengthLoss": 0.35,
+  "squashTrailDisturbanceAddsInfluence": true,
+  "squashTrailDisturbanceInfluenceRadiusPx": 180,
+  "squashTrailDisturbanceInfluenceMagnitude": 1,
+  "squashTrailDisturbanceInfluenceDurationMs": 120000,
+  "baseSpeedPxPerSecond": 32.5,
+  "turnRateRange": [
+    0.15,
+    0.45
+  ],
+  "pauseChancePerSecond": 0.03,
+  "pauseRangeMs": [
+    150,
+    600
+  ],
+  "movementModel": "procedural-trails",
+  "boundaryMode": "wrap",
+  "trailCount": 12,
+  "trailPopulationPerTrail": 180,
+  "maximumTrailCount": 48,
+  "trailSampleCount": 72,
+  "wanderDurationRangeMs": [
+    3000,
+    12000
+  ],
+  "trailSeekDurationRangeMs": [
+    2000,
+    6000
+  ],
+  "trailDurationRangeMs": [
+    15000,
+    45000
+  ],
+  "trailExitDurationRangeMs": [
+    500,
+    1500
+  ],
+  "trailSearchDistancePx": 400,
+  "trailJoinDistancePx": 12,
+  "trailSeekTurnRate": 4,
+  "trailOffsetRangePx": [
+    -3,
+    3
+  ],
+  "trailFollowSpeedMultiplier": 1,
+  "trailExitAngleRange": 1.0471975511965976,
+  "wallFollowDurationRangeMs": [
+    2500,
+    9000
+  ],
+  "wallFollowOffsetPx": 2,
+  "wallFollowSpeedMultiplier": 0.7,
+  "wallReleaseAngleRange": 0.15707963267948966,
+  "wallCollisionPaddingPx": 1.5,
+  "wallFollowTurnRate": 5,
+  "wallRecontactCooldownMs": 700,
+  "wallFollowDirectionLockMs": 900,
+  "wallFollowLostWallGraceMs": 900,
+  "wallJunctionDistancePx": 6,
+  "wallJunctionCollisionWindowMs": 500,
+  "wallJunctionContactDistancePx": 12,
+  "wallJunctionEscapeDurationRangeMs": [
+    300,
+    900
+  ],
+  "wallJunctionEscapeSpeedMultiplier": 0.85,
+  "wallJunctionEscapeAngleRange": 0.39269908169872414,
+  "wallJunctionRecontactCooldownMs": 700
+}
