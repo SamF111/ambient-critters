@@ -1,0 +1,133 @@
+name: Draft Release
+
+run-name: Ambient Critters ${{ inputs.mode }} ${{ inputs.version || 'from module.json' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version from module.json. Leave blank to use it automatically.
+        type: string
+      mode:
+        description: Build downloadable artifacts or create a GitHub release draft
+        required: true
+        type: choice
+        default: build
+        options:
+          - build
+          - draft
+      prerelease:
+        description: Mark the GitHub draft as a prerelease
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ambient-critters-draft-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'SamF111/ambient-critters' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      tag: ${{ steps.package.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Build and verify the release package
+        id: package
+        env:
+          REQUESTED_VERSION: ${{ inputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(jq -er '.version' module.json)
+          if [[ -n "$REQUESTED_VERSION" && "${REQUESTED_VERSION#v}" != "$version" ]]; then
+            echo '::error::The requested version must match module.json on public main.'
+            exit 1
+          fi
+          result="$RUNNER_TEMP/release-check.json"
+          python -B tools/release-package.py --publish-check --release-repository "$GITHUB_REPOSITORY" | tee "$result"
+          archive=$(jq -er '.archive' "$result")
+          mkdir -p "$RUNNER_TEMP/ambient-critters-release"
+          cp -- "$archive" "$(dirname "$archive")/module.json" "$RUNNER_TEMP/ambient-critters-release/"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ambient-critters-release
+          path: ${{ runner.temp }}/ambient-critters-release/
+          if-no-files-found: error
+
+  draft:
+    if: inputs.mode == 'draft'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: ambient-critters-release
+          path: ${{ runner.temp }}/ambient-critters-release
+
+      - name: Create or complete the GitHub draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.build.outputs.tag }}
+          PRERELEASE: ${{ inputs.prerelease }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/ambient-critters-release"
+          releases="repos/$GITHUB_REPOSITORY/releases"
+          existing_tag=$(git ls-remote "https://github.com/$GITHUB_REPOSITORY.git" "refs/tags/$RELEASE_TAG")
+          if [[ -n "$existing_tag" ]]; then
+            echo "::error::Tag $RELEASE_TAG already exists. Choose a new version in module.json."
+            exit 1
+          fi
+
+          release=$(gh api --paginate --slurp "$releases" | jq -c --arg tag "$RELEASE_TAG" '[.[][] | select(.tag_name == $tag)] | first // empty')
+          if [[ -z "$release" ]]; then
+            release=$(gh api --method POST "$releases" \
+              -f tag_name="$RELEASE_TAG" -f target_commitish="$GITHUB_SHA" \
+              -f name="Ambient Critters $RELEASE_TAG" -F draft=true -F prerelease="$PRERELEASE")
+          fi
+          if ! jq -e --arg commit "$GITHUB_SHA" --argjson prerelease "$PRERELEASE" \
+            '.draft and .target_commitish == $commit and .prerelease == $prerelease' <<< "$release" >/dev/null; then
+            echo "::error::Release $RELEASE_TAG already exists with a different commit or release status."
+            exit 1
+          fi
+          release_id=$(jq -er '.id' <<< "$release")
+          for file in module.json ambient-critters.zip; do
+            expected="sha256:$(sha256sum "$file" | cut -d ' ' -f 1)"
+            asset=$(jq -c --arg name "$file" '[.assets[] | select(.name == $name)] | first // empty' <<< "$release")
+            if [[ -z "$asset" ]]; then
+              gh release upload "$RELEASE_TAG" "$file" --repo "$GITHUB_REPOSITORY"
+            elif ! jq -e --arg digest "$expected" '.state == "uploaded" and .digest == $digest' <<< "$asset" >/dev/null; then
+              echo "::error::Draft already has a different or incomplete $file asset."
+              exit 1
+            fi
+          done
+
+          release=$(gh api "$releases/$release_id")
+          for file in module.json ambient-critters.zip; do
+            expected="sha256:$(sha256sum "$file" | cut -d ' ' -f 1)"
+            jq -e --arg name "$file" --arg digest "$expected" \
+              '.draft and any(.assets[]; .name == $name and .state == "uploaded" and .digest == $digest)' \
+              <<< "$release" >/dev/null
+          done
+          echo "Draft ready for review: $(jq -er '.html_url' <<< "$release")"
