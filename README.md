@@ -23,25 +23,19 @@ Bridge Market, Flower Field, and Haunted Orphanage are original maps made in Dun
 
 Robins take flight as a token approaches. Butterflies and flies move through the market while red fish swim around the bridge piers.
 
-[![Robins, insects, and red fish at Bridge Market in Foundry VTT](assets/readme/bridge-market-preview.png)](assets/readme/bridge-market.mp4)
-
-[Watch Bridge Market](assets/readme/bridge-market.mp4)
+https://github.com/user-attachments/assets/8f19a0a1-8653-4745-b557-a3b8205a9911
 
 ### Flower Field
 
 Fireflies flash over a dark meadow as torchlight moves along the path.
 
-[![Fireflies flashing around a torch-lit path in Flower Field](assets/readme/flower-field-preview.png)](assets/readme/flower-field.mp4)
-
-[Watch Flower Field](assets/readme/flower-field.mp4)
+https://github.com/user-attachments/assets/02309858-16e6-4eef-a18f-f7ecba2090cd
 
 ### Haunted Orphanage
 
 Cockroaches scatter as a token crosses the torch-lit dormitory.
 
-[![Cockroaches scatter as a token passes through Haunted Orphanage](assets/readme/haunted-orphanage-preview.png)](assets/readme/haunted-orphanage.mp4)
-
-[Watch Haunted Orphanage](assets/readme/haunted-orphanage.mp4)
+https://github.com/user-attachments/assets/fc475f45-983f-4574-b90e-4cdb995fbcc2
 
 ## Getting started
 
