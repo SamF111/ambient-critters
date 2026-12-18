@@ -2,6 +2,9 @@
 // Purpose: Register all-client scene lifecycle services and coordinate local population rendering.
 
 import { registerVisionRefreshHooks } from "../foundry/visionRefreshState.js";
+import {detectLevelsModuleSupport, detectNativeLevelSupport} from "../foundry/foundryVersionCompatibility.js";
+import {reportDiagnostic} from "../diagnostics/diagnosticReporter.js";
+import {registerLightTargetRefreshHooks} from "../simulation/perception/lightSourceDetection.js";
 
 import {
   MODULE_ID,
@@ -45,7 +48,7 @@ import {
 } from "./sceneLifecycle/sceneLifecycleRenderedState.js";
 
 import {
-  renderConfiguredSceneCrittersInternal
+  renderConfiguredSceneCrittersInternal, refreshViewedLevelPopulations
 } from "./sceneLifecycle/sceneLifecyclePopulationRenderer.js";
 
 import {
@@ -113,10 +116,12 @@ let renderConfiguredSceneCrittersInProgress =
   false;
 
 /**
- * Whether one additional rebuild was requested during the active rebuild.
+ * Pending rebuild mode. False runs a full rebuild, true refreshes viewed populations.
  */
 let renderConfiguredSceneCrittersQueued =
-  false;
+  null;
+
+let viewedLevelRefreshScheduled = false;
 
 /** Suppress debug refreshes from builds cancelled by explicit destruction. */
 let populationDestructionVersion = 0;
@@ -153,6 +158,7 @@ export function registerLifecycleHooks() {
   registerSquashingHooks();
   registerRespawnHooks();
   registerVisionRefreshHooks(hooks);
+  registerLightTargetRefreshHooks(hooks);
 
   hooks.on(
     "ready",
@@ -168,6 +174,13 @@ export function registerLifecycleHooks() {
     "updateScene",
     handleSceneUpdated
   );
+
+  hooks.on("controlToken", scheduleViewedLevelRefresh);
+  hooks.on("levelsUiChangeLevel", scheduleViewedLevelRefresh);
+  hooks.on("levelsPerspectiveChanged", scheduleViewedLevelRefresh);
+  hooks.on("updateToken", (document, changes) => {
+    if (changes?.elevation !== undefined && document?.object?.controlled) scheduleViewedLevelRefresh();
+  });
 
   hooks.on(
     LEVEL_AWARENESS_PROVIDER_MODE_CHANGED_HOOK,
@@ -275,12 +288,13 @@ export function registerLifecycleHooks() {
  * @param {object} [options={}] - Rebuild options.
  * @param {boolean} [options.invalidateCurrent=false] - Cancel an active build
  *   when a lifecycle event changes its configuration or environment.
+ * @param {boolean} [options.viewedLevelOnly=false] - Refresh populations following the Levels view.
  * @returns {Promise<boolean>} True when an enabled population starts.
  */
-export async function renderConfiguredSceneCritters({invalidateCurrent = false} = {}) {
+export async function renderConfiguredSceneCritters({invalidateCurrent = false, viewedLevelOnly = false} = {}) {
   if (renderConfiguredSceneCrittersInProgress) {
     renderConfiguredSceneCrittersQueued =
-      true;
+      renderConfiguredSceneCrittersQueued !== false && viewedLevelOnly;
 
     if (invalidateCurrent) {
       const runtime = getRuntime();
@@ -297,11 +311,19 @@ export async function renderConfiguredSceneCritters({invalidateCurrent = false} 
   const destructionVersion = populationDestructionVersion;
 
   try {
+    if (viewedLevelOnly) return await refreshViewedLevelPopulations();
+
     return await renderConfiguredSceneCrittersInternal({
       installRuntimeWallGeometryRebuildHook,
       rebuildActiveSceneWallSnapshot,
       refreshDebugOverlaySafely
     });
+  } catch (error) {
+    if (!viewedLevelOnly) throw error;
+    reportDiagnostic({code: "population.viewed-level-refresh-failed", severity: "warn",
+      message: "Could not refresh Ambient Critters populations after the viewed level changed.",
+      context: {sceneId: runtime?.sceneId ?? null}, error});
+    return false;
   } finally {
     renderConfiguredSceneCrittersInProgress =
       false;
@@ -316,13 +338,22 @@ export async function renderConfiguredSceneCritters({invalidateCurrent = false} 
       );
     }
 
-    if (renderConfiguredSceneCrittersQueued) {
-      renderConfiguredSceneCrittersQueued =
-        false;
-
-      void renderConfiguredSceneCritters();
+    if (renderConfiguredSceneCrittersQueued !== null) {
+      const nextViewedLevelOnly = renderConfiguredSceneCrittersQueued;
+      renderConfiguredSceneCrittersQueued = null;
+      void renderConfiguredSceneCritters({viewedLevelOnly: nextViewedLevelOnly});
     }
   }
+}
+
+function scheduleViewedLevelRefresh() {
+  if (viewedLevelRefreshScheduled || detectNativeLevelSupport() || !detectLevelsModuleSupport()) return;
+
+  viewedLevelRefreshScheduled = true;
+  queueMicrotask(() => {
+    viewedLevelRefreshScheduled = false;
+    void renderConfiguredSceneCritters({viewedLevelOnly: true});
+  });
 }
 
 /**
@@ -337,7 +368,7 @@ export function destroyCritterPopulation({
 
   // A stop also cancels rebuild requests made before it. Keep the active
   // rebuild locked until its generation check settles; later requests may queue.
-  renderConfiguredSceneCrittersQueued = false;
+  renderConfiguredSceneCrittersQueued = null;
 
   const runtime =
     getRuntime();

@@ -1371,14 +1371,16 @@ function replaceTokenConfigurationTabControlContent({
     "true"
   );
 
+  const label = documentObject.createElement("span");
+  label.textContent = MODULE_TITLE;
+  label.style.whiteSpace = "nowrap";
+
   tabControl.replaceChildren(
     icon,
     documentObject.createTextNode(
       " "
     ),
-    documentObject.createTextNode(
-      MODULE_TITLE
-    )
+    label
   );
 }
 

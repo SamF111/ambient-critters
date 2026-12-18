@@ -2,7 +2,7 @@
   "id": "ambient-critters",
   "title": "Ambient Critters",
   "description": "<p><strong>Ambient Critters</strong> adds persistent, locally rendered scene wildlife to Foundry Virtual Tabletop: ants, cockroaches, butterflies, moths, flies, fireflies, fish, birds, spiders, and bats.</p><p>Optional integration with <strong>Phil's Day&amp;Night Cycle</strong> makes critter activity time-aware, with species-specific daytime and nocturnal schedules. <strong>Dynamic Webs</strong> optionally adds web capture and spider feeding interactions.</p><p>Ambient Critters works independently of both companions. Wildlife does not change token movement, targeting, automation, or game mechanics.</p>",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "readme": "README.md",
   "license": "LICENSE",
   "authors": [
@@ -42,5 +42,5 @@
   ],
   "url": "https://github.com/SamF111/ambient-critters",
   "manifest": "https://github.com/SamF111/ambient-critters/releases/latest/download/module.json",
-  "download": "https://github.com/SamF111/ambient-critters/releases/download/v0.1.0/ambient-critters.zip"
+  "download": "https://github.com/SamF111/ambient-critters/releases/download/v0.2.0/ambient-critters.zip"
 }

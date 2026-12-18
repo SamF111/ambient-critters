@@ -1,6 +1,8 @@
 // scripts/critters/species/cockroaches/cockroachCrowdingEnvironment.js
 // Purpose: Crowding detection, local neighbour geometry, and short separation bursts.
 
+import {areInteractionFloorsCompatible} from "../../../spatial/levelAwareness.js";
+
 import {
   clamp,
   getBooleanConfigurationValue,
@@ -423,8 +425,7 @@ export function isNearbyCockroachCandidate({
         critter.y
     );
 
-  return distancePx <=
-    radiusPx;
+  return distancePx <= radiusPx && areInteractionFloorsCompatible(critter, candidate);
 }
 
 /**

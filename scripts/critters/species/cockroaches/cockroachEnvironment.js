@@ -227,7 +227,8 @@ function createCockroachPostWarmupSettlingInfluence(
   rememberCockroachDarknessLightSignature(
     critter,
     resolveCockroachLightActivationSignature(
-      updateContext
+      updateContext,
+      critter
     )
   );
 

@@ -13,11 +13,14 @@
  */
 
 import {selectNearbyCritters} from "../spatial/liveCritterQueries.js";
+import {elevationBandsOverlap} from "../spatial/levelAwareness.js";
 import {
   DEFAULT_CRITTER_PERCEPTION_DEBUG_SAMPLE_LIMIT,
   DEFAULT_CRITTER_PERCEPTION_LIMIT,
   DEFAULT_CRITTER_PERCEPTION_RADIUS_PX
 } from "../module/moduleConstants.js";
+
+export {areInteractionFloorsCompatible as areCrittersOnCompatibleFloors} from "../spatial/levelAwareness.js";
 
 const LIVING_LIFECYCLE_STATE =
   "alive";
@@ -1153,34 +1156,8 @@ function arePerceptionLevelsCompatible(
     return false;
   }
 
-  return doElevationBandsOverlap(
-    sourceLevel.elevationBand,
-    targetLevel.elevationBand
-  );
-}
-
-/**
- * Determine whether two elevation bands overlap.
- *
- * @param {object|null} first - First band.
- * @param {object|null} second - Second band.
- * @returns {boolean} True when overlapping.
- */
-function doElevationBandsOverlap(
-  first,
-  second
-) {
-  if (
-    !first ||
-    !second
-  ) {
-    return true;
-  }
-
-  return first.top >=
-    second.bottom &&
-    second.top >=
-      first.bottom;
+  return !sourceLevel.elevationBand || !targetLevel.elevationBand ||
+    elevationBandsOverlap(sourceLevel.elevationBand, targetLevel.elevationBand);
 }
 
 /**

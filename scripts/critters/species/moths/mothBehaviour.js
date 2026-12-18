@@ -28,6 +28,7 @@ import {
 import {
   findNearestTokenMovementDisturbance
 } from "../../../simulation/perception/tokenMovementDisturbance.js";
+import {getLightTargetRevision} from "../../../simulation/perception/lightSourceDetection.js";
 
 import {
   isUsableMoth,
@@ -751,6 +752,12 @@ function shouldRunMothTargetDecision({
   context,
   deltaMS
 }) {
+  const lightRevision = getLightTargetRevision();
+  if (critter.mothLightTargetRevision !== lightRevision) {
+    critter.mothLightTargetRevision = lightRevision;
+    if (critter.mothLightTarget) return true;
+  }
+
   const scheduler =
     context?.services?.decisions ??
     context?.population?.services?.decisions ??

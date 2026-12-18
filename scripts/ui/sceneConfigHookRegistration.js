@@ -59,9 +59,6 @@ export function createSceneConfigHookRegistration({
     "registerLevelRefreshHooks"
   );
 
-  let sceneConfigHooksRegistered =
-    false;
-
   let sceneConfigTemplateLoadPromise =
     null;
 
@@ -79,15 +76,12 @@ export function createSceneConfigHookRegistration({
    * an ordinary SceneConfig tab and includes its fields in the normal top-level
    * Scene Configuration form.
    *
-   * Registration is idempotent.
+   * Registration is idempotent. Each call also extends registered Scene
+   * sheet subclasses that define their own static parts or tabs.
    *
    * @returns {boolean} True when registration was performed by this call.
    */
   function registerSceneConfigHooks() {
-    if (sceneConfigHooksRegistered) {
-      return false;
-    }
-
     const sceneConfigClass =
       resolveSceneConfigClass();
 
@@ -96,10 +90,7 @@ export function createSceneConfigHookRegistration({
         SCENE_CONFIG_REGISTRATION_MARKER
       ] === true
     ) {
-      sceneConfigHooksRegistered =
-        true;
-
-      return false;
+      return extendRegisteredSceneSheets(sceneConfigClass);
     }
 
     validateSceneConfigClass(
@@ -164,9 +155,6 @@ export function createSceneConfigHookRegistration({
       throw error;
     }
 
-    sceneConfigHooksRegistered =
-      true;
-
     void preloadSceneConfigTemplate()
       .catch(
         (error) => {
@@ -191,6 +179,8 @@ export function createSceneConfigHookRegistration({
     console.log(
       `${MODULE_ID} | Native Scene Configuration tab registered.`
     );
+
+    extendRegisteredSceneSheets(sceneConfigClass);
 
     return true;
   }
@@ -219,6 +209,37 @@ export function createSceneConfigHookRegistration({
   }
 
   return registerSceneConfigHooks;
+}
+
+/**
+ * Extend registered system sheets that use the base SceneConfig layout but
+ * own static definitions that would otherwise hide the Ambient Critters tab.
+ */
+function extendRegisteredSceneSheets(sceneConfigClass) {
+  const registeredSheets = Object.values(globalThis.CONFIG?.Scene?.sheetClasses ?? {})
+    .flatMap(sheetsById => Object.values(sheetsById ?? {}));
+  let extended = false;
+
+  for (const entry of registeredSheets) {
+    const sheetClass = entry?.cls;
+    if (!(sheetClass?.prototype instanceof sceneConfigClass)) continue;
+
+    const parts = sheetClass.PARTS;
+    const tabs = sheetClass.TABS?.sheet?.tabs;
+    if (!parts || typeof parts !== "object" || !Array.isArray(tabs)) continue;
+
+    if (Object.hasOwn(sheetClass, "PARTS") && !Object.hasOwn(parts, SCENE_CONFIG_PART_ID)) {
+      registerSceneConfigPart(sheetClass);
+      extended = true;
+    }
+
+    if (Object.hasOwn(sheetClass, "TABS") && !tabs.some(tab => tab?.id === SCENE_CONFIG_PART_ID)) {
+      registerSceneConfigTab(sheetClass);
+      extended = true;
+    }
+  }
+
+  return extended;
 }
 
 /**
@@ -456,8 +477,8 @@ function wrapSceneConfigPartContext({
 }
 
 /**
- * Wrap SceneConfig._attachPartListeners() to activate controls in only the
- * module-owned part.
+ * Wrap SceneConfig._attachPartListeners() to keep the module tab label intact
+ * and activate controls in the module-owned part.
  *
  * @param {object} options - Wrapper values.
  * @param {Function} options.sceneConfigClass - Foundry SceneConfig class.
@@ -494,6 +515,13 @@ function wrapSceneConfigPartListeners({
         htmlElement,
         options
       );
+
+      if (partId === "tabs") {
+        const label = htmlElement?.querySelector?.(
+          `[data-tab="${SCENE_CONFIG_PART_ID}"] > span`
+        );
+        if (label) label.style.whiteSpace = "nowrap";
+      }
 
       if (
         partId !==

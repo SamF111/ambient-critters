@@ -482,7 +482,18 @@ export function resolveActiveViewedLevel(
     }
   }
 
-  return resolveActiveViewedLevelFromControlledToken();
+  const controlledLevel = resolveActiveViewedLevelFromControlledToken();
+  if (controlledLevel) return controlledLevel;
+
+  const levelsUi = globalThis.CONFIG?.Levels?.UI;
+  if (detectLevelsModuleSupport() && levelsUi?.rangeEnabled &&
+    (resolvedScene === globalThis.canvas?.scene || resolvedScene?.id === globalThis.canvas?.scene?.id)) {
+    const [bottom, top, name] = Array.isArray(levelsUi.range) ? levelsUi.range : [];
+    const bandId = createElevationBandLevelId(bottom, top);
+    if (bandId) return normaliseLevelOption({id: bandId, name, bottom, top}, CRITTER_LEVEL_PROVIDERS.LEVELS_V13);
+  }
+
+  return null;
 }
 
 /**

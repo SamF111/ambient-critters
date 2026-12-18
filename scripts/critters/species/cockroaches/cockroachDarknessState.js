@@ -1,55 +1,28 @@
 // scripts/critters/species/cockroaches/cockroachDarknessState.js
 // Purpose: Frame-cached light signatures, darkness sampling times, and accepted light-trap state.
 
-import {
-  resolveExposureLightTargets,
-  resolveLightFrameIdentity
-} from "../../../simulation/perception/lightPerception.js";
+import {resolveExposureLightTargets} from "../../../simulation/perception/lightPerception.js";
 
 import {
   normaliseCurrentTime
 } from "./cockroachUtilities.js";
 
-const cockroachLightSignatureCacheByFrame =
+const cockroachLightSignatureByTargets =
   new WeakMap();
 
 export function resolveCockroachLightActivationSignature(
-  updateContext
+  updateContext,
+  critter = null
 ) {
-  const cacheKey =
-    resolveLightFrameIdentity(
-      updateContext
-    );
-
-  if (
-    cacheKey &&
-    cockroachLightSignatureCacheByFrame.has(
-      cacheKey
-    )
-  ) {
-    return cockroachLightSignatureCacheByFrame.get(
-      cacheKey
-    );
-  }
-
   const lightTargets =
     resolveExposureLightTargets(
-      updateContext
+      updateContext,
+      critter
     );
 
-  if (
-    lightTargets.length <=
-      0
-  ) {
-    if (cacheKey) {
-      cockroachLightSignatureCacheByFrame.set(
-        cacheKey,
-        ""
-      );
-    }
-
-    return "";
-  }
+  if (lightTargets.length === 0) return "";
+  const cached = cockroachLightSignatureByTargets.get(lightTargets);
+  if (cached !== undefined) return cached;
 
   const signature =
     lightTargets
@@ -75,12 +48,7 @@ export function resolveCockroachLightActivationSignature(
       "|"
     );
 
-  if (cacheKey) {
-    cockroachLightSignatureCacheByFrame.set(
-      cacheKey,
-      signature
-    );
-  }
+  cockroachLightSignatureByTargets.set(lightTargets, signature);
 
   return signature;
 }

@@ -604,6 +604,7 @@ function updateWalkingBird({
   if (
     prey &&
     hasPredatorCaughtPrey({
+      predator: critter,
       prey,
       movementResult,
       eatRadiusPx:
@@ -1373,6 +1374,7 @@ function consumeCaughtFlyingPrey({
   if (
     !prey ||
     !hasPredatorCaughtPrey({
+      predator: critter,
       prey,
       movementResult,
       eatRadiusPx:
@@ -1519,6 +1521,7 @@ function resolveBirdPreyTarget({
 
   if (
     isPredationPreyCandidate({
+      predator: critter,
       candidate:
         existingTarget,
       currentTime,

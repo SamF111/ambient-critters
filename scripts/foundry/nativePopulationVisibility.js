@@ -11,13 +11,33 @@ import {iterateCollectionValues} from './levelSupportCompatibility.js';
  * Return null for custom/legacy shapes without the native visibility contract.
  */
 export function resolveNativePopulationVisibility(populationLevel, scene=globalThis.canvas?.scene, viewedBand=globalThis.canvas?.level?.elevation) {
+  const levels=collectNativeLevels(scene);
+  if(!levels.length) return null;
+  const selected=selectNativeLevel(populationLevel,levels);
+  if(!selected) return levels.some(entry=>readNativeVisibility(entry.level)!==null)?false:null;
+  const visible=readNativeVisibility(selected.level);
+  if(visible===null) return null;
+  if(typeof viewedBand?.bottom==='number' && selected.bottom<viewedBand.bottom) return true;
+  return visible;
+}
+
+/** Resolve native floor membership independently of canvas visibility. */
+export function resolveNativePopulationLevelId(populationLevel, scene=globalThis.canvas?.scene) {
+  const level=selectNativeLevel(populationLevel,collectNativeLevels(scene))?.level;
+  return level?.id??level?._id??null;
+}
+
+function collectNativeLevels(scene) {
   const levels=[];
   for(const level of iterateCollectionValues(scene?.levels)) {
     const bottom=level?.elevation?.bottom,top=level?.elevation?.top;
     if(typeof bottom!=='number'||typeof top!=='number'||Number.isNaN(bottom)||Number.isNaN(top)||bottom>top) continue;
     levels.push({level,bottom,top});
   }
-  if(!levels.length) return null;
+  return levels;
+}
+
+function selectNativeLevel(populationLevel,levels) {
   const explicit=levels.find(entry=>String(entry.level.id??entry.level._id)===populationLevel?.levelId);
   let selected=explicit;
   if(!selected) {
@@ -28,11 +48,7 @@ export function resolveNativePopulationVisibility(populationLevel, scene=globalT
       if(!selected||entry.bottom>selected.bottom) selected=entry;
     }
   }
-  if(!selected) return levels.some(entry=>readNativeVisibility(entry.level)!==null)?false:null;
-  const visible=readNativeVisibility(selected.level);
-  if(visible===null) return null;
-  if(typeof viewedBand?.bottom==='number' && selected.bottom<viewedBand.bottom) return true;
-  return visible;
+  return selected ?? null;
 }
 
 function readNativeVisibility(level) {

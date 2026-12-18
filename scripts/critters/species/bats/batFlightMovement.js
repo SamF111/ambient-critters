@@ -389,7 +389,7 @@ export function refreshBatGlideTarget(
   }, wallSegments ?? [])) {cancelBatNavigationRoute(context,critter);return null;}
 
   if (target.navigationPending) {
-    const destination=resolveBatRouteDestination({target,context,preset,currentTime});
+    const destination=resolveBatRouteDestination({critter,target,context,preset,currentTime});
     if (!destination) {cancelBatNavigationRoute(context,critter);return null;}
     const refreshed=resolveBatDestinationGlideTarget({critter,preset,context,sceneRect,wallSegments,destination});
     if (refreshed) updateBatGlideTarget(critter,preset,refreshed);
@@ -447,7 +447,8 @@ export function refreshBatGlideTarget(
       currentTime,
       resolveBatPreyTypeIds(
         preset
-      )
+      ),
+      critter
     )
   ) {
     return null;
@@ -579,6 +580,7 @@ export function resolveBatDestinationGlideTarget({
 }
 
 function resolveBatRouteDestination({
+  critter,
   target,
   context,
   preset,
@@ -602,7 +604,8 @@ function resolveBatRouteDestination({
         currentTime,
         resolveBatPreyTypeIds(
           preset
-        )
+        ),
+        critter
       )
     ) {
       return null;
@@ -639,6 +642,7 @@ function refreshBatRouteTarget({
 }) {
   const destination =
     resolveBatRouteDestination({
+      critter,
       target,
       context,
       preset,
@@ -730,6 +734,7 @@ export function resolveNextBatRouteTarget({
 }) {
   const destination =
     resolveBatRouteDestination({
+      critter,
       target,
       context,
       preset,
@@ -1135,6 +1140,7 @@ export function recoverBlockedBatRouteTarget({
 }) {
   const destination =
     resolveBatRouteDestination({
+      critter,
       target,
       context,
       preset,

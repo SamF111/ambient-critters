@@ -7,6 +7,7 @@ import {prepareImmutableWallSnapshot} from "./preparedWallSnapshots.js";
 const lightWallSnapshots = new WeakMap();
 import {clamp, normaliseNonNegativeNumber} from "./lightPerceptionValues.js";
 import {collectLightCandidates, buildLightTargetSnapshot, resolveLightPerceptionSnapshot} from "./lightPerceptionSnapshots.js";
+import {createPerceivedLightSnapshotCacheKey, isLightSourceCompatibleWithPerceivedLevel, resolvePerceivedLevelContext} from './lightSourceDetection.js';
 export function calculateLightExposure({
   critter,
   updateContext,
@@ -15,7 +16,8 @@ export function calculateLightExposure({
 }) {
   const lightTargets =
     resolveExposureLightTargets(
-      updateContext
+      updateContext,
+      critter
     );
 
   const wallSegments =
@@ -289,13 +291,14 @@ function calculateLightLevel({
   );
 }
 
-export function resolveExposureLightTargets(updateContext) {
-  return resolveLightPerceptionSnapshot({context: updateContext, cacheKey: 'perception.light-exposure',
+export function resolveExposureLightTargets(updateContext, critter = null) {
+  const level = resolvePerceivedLevelContext(critter, updateContext);
+  return resolveLightPerceptionSnapshot({context: updateContext, cacheKey: 'exposure:'+createPerceivedLightSnapshotCacheKey(level),
     useFrameIdentity: true,
     build: () => buildLightTargetSnapshot({
       candidates: collectLightCandidates(resolveLightCandidateCollections(updateContext).map(value => ({value})),
         {isPotentialSource: isPotentialLightSource, includeNestedSources: false, acceptUnclassified: true}),
-      normaliseTarget: normaliseLightTarget
+      normaliseTarget: (source, index) => normaliseLightTarget(source, index, level)
     }).targets});
 }
 
@@ -369,15 +372,15 @@ function resolveLightCandidateCollections(
 
 function normaliseLightTarget(
   source,
-  index
+  index,
+  level
 ) {
   if (
     !source ||
     typeof source !==
       "object" ||
-    isLightSourceDisabled(
-      source
-    )
+    isLightSourceDisabled(source) ||
+    !isLightSourceCompatibleWithPerceivedLevel(source, level)
   ) {
     return null;
   }

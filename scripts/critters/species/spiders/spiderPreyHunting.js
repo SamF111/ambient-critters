@@ -161,6 +161,7 @@ export function resolveSpiderPreyTarget({
 
   if (
     isPredationPreyCandidate({
+      predator: critter,
       candidate:
         existingTarget,
       currentTime,

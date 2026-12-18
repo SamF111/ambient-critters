@@ -88,19 +88,20 @@ In the Region's configuration, open **Ambient Critters** and add a tag under **R
 
 Once you save a cockroach population on the scene, its Regions offer **Cockroach harbourage** under **Ambient Critters → Region Behaviour**. Use it to mark a shelter and source area. For combinations of Region roles and wildcard tags, see [advanced configuration](docs/advanced-configuration.md#region-roles).
 
-## Roadmap
-
-### 1.x — More critters
-
-I plan to add more critters using original human-made sprites and freely available artwork licensed for redistribution. I’d love to hear your requests, whether you have sprites to share or just an idea. If you have sprites in mind, a link to the artwork and its licence is helpful.
-
-### 2.x — On-demand spawning
-
-I want to let GMs choose which critters appear, where they spawn, and what triggers them. Opening a door could send a flock of bats flying out from behind it. I’d like the same setup to support manual triggering and let the GM choose whether it fires once or on repeated openings.
-
 ## Wildlife interactions
 
-Ants form trails, butterflies flutter and hover, and moths circle lights. Cockroaches seek shelter from approaching tokens. Fish react to disturbances and chase prey, while birds forage on the ground and in the air.
+| Critter | What you’ll see |
+| --- | --- |
+| Ants | Follow trails and gather around food sources when enabled. |
+| Cockroaches | Scatter from approaching tokens and seek dark shelter. |
+| Butterflies | Flutter and hover, then dart away from passing tokens. |
+| Moths | Circle nearby lights, including torches carried by tokens. |
+| Flies | Circle visible tokens whose actors are at 0 HP in supported systems. The actor’s **Fly Attraction** setting can override this. |
+| Fireflies | Drift and flash as they fly. |
+| Fish | Swim in loose schools and scatter or bunch up when disturbed. |
+| Birds | Forage on the ground, chase flying insects, and take off when approached. |
+| Spiders | Hunt ants and feed on critters caught in webs when webs are enabled. |
+| Bats | Roost and swoop after insects. |
 
 ### Spider webs
 
@@ -115,6 +116,16 @@ Built-in webs work without a companion module. Each browser has its own webs and
 **Enable Critter Squashing** is checked by default under **Squashing** in the Ambient Critters module settings. Passing tokens can squash supported critters, which fade away and are replaced over time.
 
 Critters on other floors are protected from tokens passing above or below them. Critters do not block token movement.
+
+## Roadmap
+
+### 1.x — More critters
+
+I plan to add more critters using original human-made sprites and freely available artwork licensed for redistribution. I’d love to hear your requests, whether you have sprites to share or just an idea. If you have sprites in mind, a link to the artwork and its licence is helpful.
+
+### 2.x — On-demand spawning
+
+I want to let GMs choose which critters appear, where they spawn, and what triggers them. Opening a door could send a flock of bats flying out from behind it. I’d like the same setup to support manual triggering and let the GM choose whether it fires once or on repeated openings.
 
 ## Time of day and multiple floors
 

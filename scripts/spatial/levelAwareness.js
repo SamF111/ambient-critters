@@ -28,7 +28,7 @@ import {
   getLevelAwarenessProviderMode
 } from "../config/moduleSettings.js";
 
-import {resolveNativePopulationVisibility} from "../foundry/nativePopulationVisibility.js";
+import {resolveNativePopulationLevelId, resolveNativePopulationVisibility} from "../foundry/nativePopulationVisibility.js";
 
 import {
   normaliseElevationBoundaryWithFallback as normaliseBoundary
@@ -494,6 +494,55 @@ export function areTokenAndCritterLevelsCompatible(
   );
 }
 
+/** Base and explicit height selections describe elevation rather than a named floor. */
+export function isElevationFloorSelection(levelId) {
+  return levelId === BASE_CRITTER_LEVEL_ID || levelId?.startsWith("elevation:") === true;
+}
+
+/** True or false when a native floor assignment can be resolved, otherwise null. */
+export function matchesNativeFloorMembership(observerLevel, membership, scene) {
+  if (!(membership?.size || membership?.length)) return null;
+  const levelId = resolveNativePopulationLevelId(observerLevel, scene);
+  if (!levelId) return null;
+  return typeof membership.has === "function" ? membership.has(levelId) : membership.includes(levelId);
+}
+
+/** Compare the physical floors of two runtime subjects or level descriptors. */
+export function areInteractionFloorsCompatible(first, second) {
+  const source = resolveInteractionLevel(first);
+  const target = resolveInteractionLevel(second);
+  if (!source || !target || source === target) return true;
+
+  const sourceId = normaliseLevelId(source.levelId ?? (source !== first || source.provider ? source.id : null));
+  const targetId = normaliseLevelId(target.levelId ?? (target !== second || target.provider ? target.id : null));
+  const sourceProvider = source.provider ?? source.levelProvider ?? CRITTER_LEVEL_PROVIDERS.BASE;
+  const targetProvider = target.provider ?? target.levelProvider ?? CRITTER_LEVEL_PROVIDERS.BASE;
+  const sameFloor = sourceId === targetId && sourceProvider === targetProvider;
+  if (!sameFloor && !isElevationFloorSelection(sourceId) && !isElevationFloorSelection(targetId)) return false;
+
+  const sourceBand = source.elevationBand ?? {bottom: source.elevationBottom ?? source.bottom, top: source.elevationTop ?? source.top};
+  const targetBand = target.elevationBand ?? {bottom: target.elevationBottom ?? target.bottom, top: target.elevationTop ?? target.top};
+  if (!elevationBandsOverlap(sourceBand, targetBand)) return false;
+  if (sameFloor) return true;
+
+  if (sourceProvider === CRITTER_LEVEL_PROVIDERS.FOUNDRY_V14 || targetProvider === CRITTER_LEVEL_PROVIDERS.FOUNDRY_V14) {
+    const sourceFloor = resolveNativePopulationLevelId({levelId: sourceId, elevationBand: normaliseElevationBand(sourceBand)});
+    const targetFloor = resolveNativePopulationLevelId({levelId: targetId, elevationBand: normaliseElevationBand(targetBand)});
+    if (sourceFloor && targetFloor) return sourceFloor === targetFloor;
+  }
+
+  return true;
+}
+
+function resolveInteractionLevel(subject) {
+  const explicitLevel = subject?.level;
+  const level = subject?.populationLevel ??
+    (explicitLevel && typeof explicitLevel === "object" && !Array.isArray(explicitLevel) ? explicitLevel : subject);
+  if (!level || typeof level !== "object") return null;
+  return level !== subject || level.levelId != null || level.elevationBand != null ||
+    level.levelProvider != null || level.provider != null || level.bottom != null ? level : null;
+}
+
 /**
  * Determine whether two elevation bands overlap.
  *
@@ -508,12 +557,12 @@ export function elevationBandsOverlap(
   tolerance = 0
 ) {
   const first =
-    normaliseElevationBand(
+    isOrderedNumericBand(firstBand) ? firstBand : normaliseElevationBand(
       firstBand
     );
 
   const second =
-    normaliseElevationBand(
+    isOrderedNumericBand(secondBand) ? secondBand : normaliseElevationBand(
       secondBand
     );
 
@@ -537,6 +586,10 @@ export function elevationBandsOverlap(
     second.bottom <=
       first.top +
         safeTolerance;
+}
+
+function isOrderedNumericBand(band) {
+  return typeof band?.bottom === "number" && typeof band.top === "number" && band.bottom <= band.top;
 }
 
 /**

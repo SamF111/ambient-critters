@@ -10,6 +10,7 @@ import {
 } from "./squashingPopulationLookup.js";
 
 import {getPopulationTrailEcologyService} from '../../runtime/trails/populationTrailEcologyBindings.js';
+import {areInteractionFloorsCompatible} from "../../spatial/levelAwareness.js";
 
 import {
   getRuntime
@@ -77,12 +78,20 @@ export function applyTrailDisturbanceForConfirmedSquash({
   const selectedOwner = runtime.getTrailEcologyService?.()?.stateOwner;
   if (!population && selectedOwner && selectedOwner !== runtime &&
     normaliseIdentifier(critter.populationId ?? critter.populationEntryId)) return null;
+  const victimLevel = population?.populationLevel ?? critter;
   const trailEcologies = new Set();
   for (const candidate of runtime.populations?.values?.() ?? []) {
     const state = getPopulationTrailEcologyService(candidate?.sharedState, runtime)?.getExistingState();
-    if (state) trailEcologies.add(state);
+    if (state && areInteractionFloorsCompatible(victimLevel, candidate.populationLevel ?? state)) {
+      trailEcologies.add(state);
+    }
   }
-  if (runtime.trailEcology && typeof runtime.trailEcology === 'object') trailEcologies.add(runtime.trailEcology);
+  if (!selectedOwner || selectedOwner === runtime) {
+    const legacyState = runtime.trailEcology;
+    if (legacyState && typeof legacyState === 'object' && areInteractionFloorsCompatible(victimLevel, legacyState)) {
+      trailEcologies.add(legacyState);
+    }
+  }
   if (trailEcologies.size === 0) return null;
 
   const deathRecord =
@@ -196,7 +205,7 @@ export function applyTrailDisturbanceForConfirmedSquash({
   return summary;
 }
 
-/** Broadcast a world-space event once per live state, retaining the summary shape. */
+/** Apply the event once per eligible live state and combine the summaries. */
 function applyTrailDisturbanceToStates(states, options) {
   const summaries = Array.from(states, state => applyTrailDisturbanceAtPoint(state, options));
   if (summaries.length === 1) return summaries[0];

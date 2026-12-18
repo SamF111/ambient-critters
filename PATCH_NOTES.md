@@ -1,3 +1,14 @@
+# Ambient Critters v0.2.0
+
+- Fixed the missing Ambient Critters tab in Pathfinder 2e Scene Configuration.
+- Configuration tabs keep the complete Ambient Critters label together when space is limited.
+- Flies can find zero-HP actors in Pathfinder 2e. Token movement and encounter responses respect the critter's floor.
+- Moths follow lights on their floor, and cockroaches respond to light on their floor. Lights explicitly shared across floors still affect critters on those floors.
+- Hunting, fish movement, cockroach crowding, and ant trail disturbance use the scene's floor boundaries. These rules support Levels on Foundry v13 and native scene levels on Foundry v14.
+- The README now summarises each critter's behaviour and plays the three original gallery clips inline on GitHub.
+
+---
+
 # Ambient Critters — Spider hunting control (18 October 2026)
 
 Each spider population now has an Ant Hunting slider. The default preserves existing hunting; zero disables active pursuit, and intermediate values reduce how often spiders start a new hunt. Accepted hunts continue without repeated chance checks. Nearby feeding, web-captured prey, web placement and chase speed retain their existing behaviour. Saved populations without this field keep normal hunting.

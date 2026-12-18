@@ -1012,6 +1012,7 @@ function updateGlidingBat(
     if (
       prey &&
       hasBatCaughtPrey({
+        predator: critter,
         prey,
         movementResult,
         eatRadiusPx:

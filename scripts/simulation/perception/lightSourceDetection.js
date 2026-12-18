@@ -1,12 +1,14 @@
 // scripts/simulation/perception/lightSourceDetection.js
 // Purpose: Resolve reusable level-aware source targets and diagnostics; attraction and orbit decisions remain with consumers.
 import {collectLightCandidates, buildLightTargetSnapshot, resolveLightPerceptionSnapshot} from "./lightPerceptionSnapshots.js";
+import {isTokenCompatibleWithObserverLevel} from "./tokenSources.js";
 import {
   isDocumentInElevationBand
 } from "../../foundry/foundryCompatibility.js";
 
 import {
-  elevationBandsOverlap
+  elevationBandsOverlap,
+  matchesNativeFloorMembership
 } from "../../spatial/levelAwareness.js";
 
 import {
@@ -25,6 +27,31 @@ const MAX_PROVENANCE_DIAGNOSTICS_PER_SNAPSHOT =
 
 const LIGHT_SOURCE_SNAPSHOT_MAXIMUM_AGE_MS =
   250;
+
+let lightTargetRevision = 0;
+
+export function getLightTargetRevision() {
+  return lightTargetRevision;
+}
+
+/** Invalidate light candidates only when source data changes. */
+export function registerLightTargetRefreshHooks(hooks) {
+  const invalidate = () => { lightTargetRevision += 1; };
+  hooks.on("createAmbientLight", invalidate);
+  hooks.on("updateAmbientLight", invalidate);
+  hooks.on("deleteAmbientLight", invalidate);
+  hooks.on("createToken", token => {
+    if (hasPositiveTokenLightEmission(token)) invalidate();
+  });
+  hooks.on("deleteToken", token => {
+    if (hasPositiveTokenLightEmission(token)) invalidate();
+  });
+  hooks.on("updateToken", (token, changes) => {
+    if (!changes) return;
+    if (Object.hasOwn(changes, "light") || (hasPositiveTokenLightEmission(token) &&
+      (Object.hasOwn(changes, "elevation") || Object.hasOwn(changes, "level") || Object.hasOwn(changes, "hidden")))) invalidate();
+  });
+}
 
 /**
  * Resolve the ordered light targets compatible with one observer.
@@ -251,7 +278,7 @@ function collectLightCandidateRoots(
   );
 }
 
-function createPerceivedLightSnapshotCacheKey(
+export function createPerceivedLightSnapshotCacheKey(
   levelContext
 ) {
   const elevationBand =
@@ -362,7 +389,7 @@ function normaliseLightTarget(
   });
 }
 
-function isLightSourceCompatibleWithPerceivedLevel(
+export function isLightSourceCompatibleWithPerceivedLevel(
   source,
   levelContext
 ) {
@@ -375,6 +402,18 @@ function isLightSourceCompatibleWithPerceivedLevel(
   ) {
     return true;
   }
+
+  if (isTokenOwnedSource(source)) {
+    return isTokenCompatibleWithObserverLevel(
+      source.object?.document ?? source.document ?? source,
+      levelContext
+    );
+  }
+
+  const document = source.object?.document ?? source.document ?? source;
+  const levels = document.documentName === "AmbientLight" ? document.levels : null;
+  const membership = matchesNativeFloorMembership(levelContext, levels, document.parent?.levels ? document.parent : undefined);
+  if (membership !== null) return membership;
 
   const lightLevelMetadata =
     resolveLightLevelMetadata(
@@ -448,7 +487,7 @@ function resolveProviderLightLevelCompatibility(
   return null;
 }
 
-function resolvePerceivedLevelContext(
+export function resolvePerceivedLevelContext(
   critter,
   context
 ) {
@@ -1490,13 +1529,11 @@ function resolvePerceivedLightSnapshotRevision(
       value !==
         undefined
     ) {
-      return String(
-        value
-      );
+      return `${lightTargetRevision}:${String(value)}`;
     }
   }
 
-  return "time-bounded";
+  return String(lightTargetRevision);
 }
 
 function resolvePerceivedLightSnapshotTime(

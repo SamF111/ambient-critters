@@ -279,11 +279,13 @@ export function consumeBatPrey({
 
 export function hasBatCaughtPrey({
   prey,
+  predator,
   movementResult,
   eatRadiusPx
 }) {
   return hasPredatorCaughtPrey({
     prey,
+    predator,
     movementResult,
     eatRadiusPx
   });
@@ -310,10 +312,12 @@ export function restoreConsumedBatPrey(
 export function isBatPreyCandidate(
   candidate,
   currentTime,
-  preyTypeIds
+  preyTypeIds,
+  predator
 ) {
   return isPredationPreyCandidate({
     candidate,
+    predator,
     currentTime,
     preyTypeIds,
     consumedUntilFieldNames:

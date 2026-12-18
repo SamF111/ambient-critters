@@ -7,13 +7,15 @@ import subprocess
 import sys
 import uuid
 import zipfile
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORIES = ("scripts", "data", "templates", "assets", "docs")
 ROOT_FILES = ("module.json", "README.md", "THIRD_PARTY_LICENSES.md", "PATCH_NOTES.md")
 LICENSE_FILES = ("LICENSE", "LICENSE.md", "LICENSE.txt")
 EXTENSIONS = {".js", ".json", ".hbs", ".md", ".txt", ".webp", ".png", ".webm", ".mp4"}
+TEXT_EXTENSIONS = {".js", ".json", ".hbs", ".md", ".txt"}
+PATH_HEADER_COMMENTS = {".js": (b"// ", b""), ".hbs": (b"{{!-- ", b" --}}"), ".md": (b"<!-- ", b" -->")}
 RELEASE_PATHS = (*ROOT_FILES, *LICENSE_FILES, *DIRECTORIES)
 MEDIA_NOTICE = re.compile(r"^<!-- release-media: (cleared|unconfirmed) (assets/readme/.+) -->$", re.MULTILINE)
 
@@ -54,6 +56,25 @@ def media_blockers(names, notices):
             if name.startswith("assets/readme/") and approvals.get(name) != "cleared"]
 
 
+def read_release_content(name):
+    source = ROOT / name
+    content = source.read_bytes()
+    if source.suffix.lower() in TEXT_EXTENSIONS or name in LICENSE_FILES:
+        content = content.replace(b"\r\n", b"\n")
+    delimiters = PATH_HEADER_COMMENTS.get(source.suffix.lower())
+    if delimiters is None:
+        return content
+    prefix, suffix = delimiters
+    header, newline, body = content.partition(b"\n")
+    if not header.startswith(prefix) or not header.endswith(source.name.encode("utf-8") + suffix):
+        return content
+    location = header.removeprefix(prefix).removesuffix(suffix).decode("utf-8")
+    header_paths = PureWindowsPath(location), PurePosixPath(location)
+    if any(path.is_absolute() and path.name == source.name for path in header_paths):
+        return prefix + name.encode("utf-8") + suffix + newline + body
+    return content
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--publish-check", action="store_true",
@@ -83,7 +104,7 @@ def main():
     inventory = []
     with zipfile.ZipFile(archive, "x") as package:
         for name in names:
-            content = overrides[name] if name in overrides else (ROOT / name).read_bytes()
+            content = overrides[name] if name in overrides else read_release_content(name)
             entry = zipfile.ZipInfo(f"ambient-critters/{name}", date_time=(1980, 1, 1, 0, 0, 0))
             entry.external_attr = 0o100644 << 16
             entry.compress_type = zipfile.ZIP_STORED if Path(name).suffix in {".webp", ".png", ".webm", ".mp4"} else zipfile.ZIP_DEFLATED

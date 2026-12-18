@@ -150,7 +150,8 @@ export function createCockroachDarknessInfluence(
 
   const lightSignature =
     resolveCockroachLightActivationSignature(
-      updateContext
+      updateContext,
+      critter
     );
 
   const lightSignatureChanged =

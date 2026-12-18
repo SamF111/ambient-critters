@@ -1,7 +1,6 @@
 // scripts/simulation/perception/tokenSources.js
 // Purpose: Read token facts and candidate collections; actor attraction and threat policies remain with callers.
-import {isDocumentInElevationBand, resolveTokenElevationBand} from "../../foundry/foundryCompatibility.js";
-import {elevationBandsOverlap} from "../../spatial/levelAwareness.js";
+import {isElevationFloorSelection, isTokenCompatibleWithElevationBand} from "../../spatial/levelAwareness.js";
 import {isPointLike, firstIdentifier} from "./perceptionValues.js";
 
 export function appendTokenCandidates(
@@ -130,13 +129,14 @@ export function isTokenCompatibleWithObserverLevel(
   token,
   observerLevelContext
 ) {
-  if (
-    !observerLevelContext ||
-    (
-      !observerLevelContext.levelId &&
-      !observerLevelContext.elevationBand
-    )
-  ) {
+  const levelId =
+    firstIdentifier(
+      observerLevelContext?.levelId
+    );
+  const elevationBand =
+    observerLevelContext?.elevationBand;
+
+  if (!levelId && !elevationBand) {
     return true;
   }
 
@@ -145,46 +145,24 @@ export function isTokenCompatibleWithObserverLevel(
       token
     );
 
+  const usesElevationSelection = elevationBand && isElevationFloorSelection(levelId);
+
   if (
-    observerLevelContext.levelId &&
+    levelId &&
     tokenLevelId &&
-    observerLevelContext.levelId !==
-      tokenLevelId
+    levelId !== tokenLevelId &&
+    !usesElevationSelection
   ) {
     return false;
   }
 
-  if (
-    !observerLevelContext.elevationBand
-  ) {
+  if (!elevationBand) {
     return true;
   }
 
-  const document =
-    resolveTokenDocument(
-      token
-    );
-
-  const providerResult =
-    isDocumentInElevationBand(
-      document ??
-      token,
-      observerLevelContext.elevationBand
-    );
-
-  if (
-    providerResult !==
-      null
-  ) {
-    return providerResult;
-  }
-
-  return elevationBandsOverlap(
-    resolveTokenElevationBand(
-      document ??
-      token
-    ),
-    observerLevelContext.elevationBand
+  return isTokenCompatibleWithElevationBand(
+    resolveTokenDocument(token) ?? token,
+    elevationBand
   );
 }
 

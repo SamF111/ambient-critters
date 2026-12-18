@@ -690,6 +690,7 @@ export function updateSpiderBehaviourState(
   if (
     activePrey &&
     hasPredatorCaughtPrey({
+      predator: activePrey.webCaptured === true ? null : critter,
       prey:
         activePrey,
       movementResult,

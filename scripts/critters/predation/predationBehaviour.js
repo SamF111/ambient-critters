@@ -9,7 +9,7 @@
  * not have to duplicate the bat implementation.
  */
 
-import {getNearbyCritterSnapshots} from "../../critterState/critterPerception.js";
+import {areCrittersOnCompatibleFloors, getNearbyCritterSnapshots} from "../../critterState/critterPerception.js";
 import {getPopulationPreparationCache, getSimulationPreparationCache} from "../../simulation/movement/populationMovementContext.js";
 const PREY_RESTORE_CACHE = Symbol("ambient-critters.prey-restore-step");
 const PREDATION_PASS_TYPE_ROSTERS = Symbol("predation-runtime-pass-type-rosters");
@@ -224,6 +224,7 @@ export function findMutablePredationCritterById(
  *
  * @param {object} options - Candidate options.
  * @param {object} options.candidate - Candidate prey state.
+ * @param {object|null} [options.predator=null] - Predator whose floor the prey must share.
  * @param {number} options.currentTime - Current timestamp.
  * @param {readonly string[]} options.preyTypeIds - Accepted type IDs.
  * @param {readonly string[]} [options.consumedUntilFieldNames]
@@ -232,6 +233,7 @@ export function findMutablePredationCritterById(
  */
 export function isPredationPreyCandidate({
   candidate,
+  predator = null,
   currentTime,
   preyTypeIds,
   consumedUntilFieldNames = DEFAULT_CONSUMED_UNTIL_FIELDS
@@ -270,7 +272,7 @@ export function isPredationPreyCandidate({
     ) &&
     Number.isFinite(
       candidate.y
-    )
+    ) && areCrittersOnCompatibleFloors(predator, candidate)
   );
 }
 
@@ -379,6 +381,7 @@ export function findPredationPrey({
       isPredationPreyCandidate({
         candidate:
           prey,
+        predator,
         currentTime,
         preyTypeIds:
           resolvedPreyTypeIds,
@@ -402,6 +405,7 @@ export function findPredationPrey({
     if (
       !isPredationPreyCandidate({
         candidate,
+        predator,
         currentTime,
         preyTypeIds:
           resolvedPreyTypeIds,
@@ -530,6 +534,7 @@ export function createPredationPreyDensitySnapshot({
     if (
       !isPredationPreyCandidate({
         candidate,
+        predator,
         currentTime,
         preyTypeIds:
           resolvedPreyTypeIds,
@@ -896,12 +901,13 @@ function readCooldownDeadline(value) {
  */
 export function hasPredatorCaughtPrey({
   prey,
+  predator = null,
   movementResult,
   eatRadiusPx
 }) {
   if (
     !prey ||
-    !movementResult
+    !movementResult || !areCrittersOnCompatibleFloors(predator, prey)
   ) {
     return false;
   }
@@ -1592,7 +1598,7 @@ export function resolveReachablePredationTarget({predator,preset,context,current
   preferredPrey,resolveTarget,searchRadiusPx,preyTypeIds,consumedUntilFieldNames,
   maximumCandidates=6}) {
   if (!preferredPrey || typeof resolveTarget !== "function") return null;
-  const preferredTarget=resolveTarget(preferredPrey);
+  const preferredTarget=areCrittersOnCompatibleFloors(predator,preferredPrey)?resolveTarget(preferredPrey):null;
   if (preferredTarget) return preferredTarget;
   const candidates=getNearbyCritterSnapshots(predator,{
     critters:collectPredationRuntimeCritters(context),typeIds:preyTypeIds,
@@ -1603,7 +1609,7 @@ export function resolveReachablePredationTarget({predator,preset,context,current
     if (snapshot.id===preferredPrey.id) continue;
     if (attempts>=maximumCandidates) break;
     const prey=findMutablePredationCritterById(context,snapshot.id);
-    if (!isPredationPreyCandidate({candidate:prey,currentTime,preyTypeIds,consumedUntilFieldNames})) continue;
+    if (!isPredationPreyCandidate({candidate:prey,predator,currentTime,preyTypeIds,consumedUntilFieldNames})) continue;
     attempts++;
     const target=resolveTarget(prey);
     if (target) return target;

@@ -1,7 +1,7 @@
 // scripts/lifecycle/sceneLifecycle/sceneLifecyclePopulationRenderer.js
 
 import {
-  MODULE_ID
+  CRITTER_LEVEL_PROVIDERS, CRITTER_LEVEL_SELECTION_MODES, MODULE_ID
 } from "../../module/moduleConstants.js";
 
 import {
@@ -28,8 +28,9 @@ import {
 } from "../../rendering/renderer/population/creation.js";
 
 import { WarmupCancelledError, drainWarmupWork } from "../../rendering/warmup/warmupScheduler.js";
-import {getMaximumCritterCount} from "../../config/moduleSettings.js";
+import {getLevelAwarenessProviderMode, getMaximumCritterCount} from "../../config/moduleSettings.js";
 import {allocateClientPopulationSlots} from "../../rendering/renderer/population/clientPopulationAllocation.js";
+import {resolveSceneCritterLevel} from "../../spatial/levelAwareness.js";
 
 import {
   startAnimationTicker
@@ -65,6 +66,44 @@ import {
 import {
   normaliseIdentifier
 } from "./sceneLifecycleValues.js";
+
+/** Rebuild only populations whose viewed floor moved on the current canvas. */
+export async function refreshViewedLevelPopulations() {
+  const runtime = requireRuntime();
+  const scene = globalThis.canvas?.scene;
+  if (!scene || !isCanvasUsable() || scene.id !== runtime.sceneId) return false;
+
+  const generation = runtime.generationId;
+  const isCancelled = () => !isRuntimeGenerationStillCurrent(runtime, generation, scene.id) ||
+    globalThis.canvas?.scene?.id !== scene.id || !isCanvasUsable();
+  let refreshed = false;
+  for (const entry of runtime.activeScenePopulationEntries ?? []) {
+    if (entry.levelSelectionMode !== CRITTER_LEVEL_SELECTION_MODES.VIEWED || entry.requestedPopulation <= 0) continue;
+    const previous = runtime.populations.get(entry.id)?.populationLevel;
+    const next = resolveSceneCritterLevel({
+      scene, providerMode: entry.levelProviderMode ?? getLevelAwarenessProviderMode(),
+      selectionMode: entry.levelSelectionMode
+    });
+    if (next.provider !== CRITTER_LEVEL_PROVIDERS.LEVELS_V13 || (
+      previous?.levelId === next.levelId && previous?.elevationBand?.bottom === next.elevationBand?.bottom &&
+      previous?.elevationBand?.top === next.elevationBand?.top
+    )) continue;
+
+    const preset = entry.preset;
+    const frames = await loadPresetFrames(preset);
+    if (isCancelled()) return refreshed;
+    try {
+      await populateCritters(runtime, preset, frames, entry.requestedPopulation, {
+        populationEntry: entry, replaceExisting: false, isCancelled
+      });
+      refreshed = true;
+    } catch (error) {
+      if (error instanceof WarmupCancelledError) return refreshed;
+      throw error;
+    }
+  }
+  return refreshed;
+}
 
 /**
  * Build and start the current Scene-configured critter population without

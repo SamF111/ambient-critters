@@ -2,6 +2,7 @@
 // Purpose: update fish behaviour and supply water-bound overrides to shared movement preparation.
 import {NEARBY_SOURCE_INDEX_MINIMUM_SIZE} from "../../../spatial/nearbySourceCandidates.js";
 import {selectNearbyCritters} from "../../../spatial/liveCritterQueries.js";
+import {areCrittersOnCompatibleFloors} from "../../../critterState/critterPerception.js";
 import {resolveMovementProfiler,beginMovementProfilerDetail,completeMovementProfilerDetail} from "../../../simulation/movement/movementProfiler.js";
 import {selectNearbyTokenMovements} from "../../../simulation/perception/tokenNearbyQueries.js";
 import {segmentProjectionFraction} from "../../../simulation/perception/tokenMovementGeometry.js";
@@ -849,9 +850,8 @@ function resolveNearestPredatorFishDisturbance({
         critter.typeId ||
       resolveFishEcologyRole(candidate, candidate?.preset) !==
         FISH_ECOLOGY_ROLES.PREDATOR ||
-      !isVisibleLivingFish(
-        candidate
-      )
+      !isVisibleLivingFish(candidate) ||
+      !areCrittersOnCompatibleFloors(critter, candidate)
     ) {
       continue;
     }
@@ -1068,9 +1068,8 @@ function resolveNearestFishPrey({
         predator.typeId ||
       resolveFishEcologyRole(candidate, candidate?.preset) !==
         FISH_ECOLOGY_ROLES.PREY ||
-      !isVisibleLivingFish(
-        candidate
-      )
+      !isVisibleLivingFish(candidate) ||
+      !areCrittersOnCompatibleFloors(predator, candidate)
     ) {
       continue;
     }
